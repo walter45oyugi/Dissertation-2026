@@ -1,0 +1,68 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\@writefile{toc}{\contentsline {chapter}{\numberline {5}System Implementation, Testing and Validation}{49}{chapter.5}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{Chap5}{{5}{49}{System Implementation, Testing and Validation}{chapter.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.1}Introduction}{49}{section.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.2}Implemented user interface}{49}{section.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.1}Overview page}{50}{subsection.5.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Implemented Overview page displaying five KPI summary cards and the daily average active power trend chart for the full study period (April 2016 -- October 2021), with the COVID-19 structural break visible as a sustained consumption decline from March 2020}}{50}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:impl_overview}{{5.1}{50}{Implemented Overview page displaying five KPI summary cards and the daily average active power trend chart for the full study period (April 2016 -- October 2021), with the COVID-19 structural break visible as a sustained consumption decline from March 2020}{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.2}Forecast page}{51}{subsection.5.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Implemented Forecast page showing the Best Model Summary card (LSTM-ARIMA, Strategy~1: Exclusion, RMSE~$\approx $~13.77~kW), the horizon input field set to 24 hours, and the Forecasted Active Power chart}}{51}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:impl_forecast}{{5.2}{51}{Implemented Forecast page showing the Best Model Summary card (LSTM-ARIMA, Strategy~1: Exclusion, RMSE~$\approx $~13.77~kW), the horizon input field set to 24 hours, and the Forecasted Active Power chart}{figure.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.3}{\ignorespaces Lower portion of the Forecast page chart showing the continuation of the 24-hour LSTM-ARIMA forecast alongside the 24-hour historical context window}}{52}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:impl_forecast2}{{5.3}{52}{Lower portion of the Forecast page chart showing the continuation of the 24-hour LSTM-ARIMA forecast alongside the 24-hour historical context window}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.3}Evaluation page}{52}{subsection.5.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.4}{\ignorespaces Implemented Evaluation page showing the file upload control and ``Upload and Evaluate'' button; the results area below displays RMSE, MAE, and the actual versus baseline forecast chart after successful submission}}{52}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:impl_evaluate}{{5.4}{52}{Implemented Evaluation page showing the file upload control and ``Upload and Evaluate'' button; the results area below displays RMSE, MAE, and the actual versus baseline forecast chart after successful submission}{figure.caption.22}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}Forecast output and interpretation}{53}{section.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.5}{\ignorespaces Sample JSON response from \texttt  {/api/forecast/} for a 24-hour horizon, showing the model identifier, ISO-formatted forecast timestamps, and predicted active power values in kilowatts returned by the LSTM-ARIMA (Strategy~1: Exclusion) model}}{53}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:forecast_json}{{5.5}{53}{Sample JSON response from \texttt {/api/forecast/} for a 24-hour horizon, showing the model identifier, ISO-formatted forecast timestamps, and predicted active power values in kilowatts returned by the LSTM-ARIMA (Strategy~1: Exclusion) model}{figure.caption.23}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Fields returned by the \texttt  {/api/forecast/} endpoint}}{54}{table.caption.24}\protected@file@percent }
+\newlabel{tab:forecast_response}{{5.1}{54}{Fields returned by the \texttt {/api/forecast/} endpoint}{table.caption.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}Interpretation of a forecast instance}{54}{subsection.5.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}Input validation}{55}{section.5.4}\protected@file@percent }
+\@setckpt{Chapter5/chapter5}{
+\setcounter{page}{57}
+\setcounter{equation}{0}
+\setcounter{enumi}{4}
+\setcounter{enumii}{0}
+\setcounter{enumiii}{0}
+\setcounter{enumiv}{0}
+\setcounter{footnote}{0}
+\setcounter{mpfootnote}{0}
+\setcounter{part}{0}
+\setcounter{chapter}{5}
+\setcounter{section}{4}
+\setcounter{subsection}{0}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{figure}{5}
+\setcounter{table}{1}
+\setcounter{@pps}{0}
+\setcounter{@ppsavesec}{0}
+\setcounter{@ppsaveapp}{0}
+\setcounter{NAT@ctr}{0}
+\setcounter{parentequation}{0}
+\setcounter{section@level}{1}
+\setcounter{Item}{4}
+\setcounter{Hfootnote}{0}
+\setcounter{bookmark@seq@number}{67}
+\setcounter{caption@flags}{2}
+\setcounter{continuedfloat}{0}
+\setcounter{float@type}{4}
+\setcounter{subfigure}{0}
+\setcounter{subtable}{0}
+\setcounter{LT@tables}{1}
+\setcounter{LT@chunks}{5}
+\setcounter{theorem}{0}
+\setcounter{remark}{0}
+\setcounter{lemma}{0}
+\setcounter{proposition}{0}
+\setcounter{AM@survey}{0}
+\setcounter{lofdepth}{1}
+\setcounter{lotdepth}{1}
+}

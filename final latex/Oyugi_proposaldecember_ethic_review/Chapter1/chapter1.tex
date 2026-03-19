@@ -1,0 +1,150 @@
+%!TEX root = ../thesis.tex
+%*******************************************************************************
+%****************************** First Chapter **********************************
+%*******************************************************************************
+
+\chapter{Introduction}
+
+\ifpdf
+    \graphicspath{{Chapter1/Figs/Raster/}{Chapter1/Figs/PDF/}{Chapter1/Figs/}}
+\else
+    \graphicspath{{Chapter1/Figs/Vector/}{Chapter1/Figs/}}
+\fi
+
+%********************************** Section 1.1 ********************************
+\section{Background to the study}
+
+Electricity access is a pivotal establishing condition for socio-economic development by 
+supplying connectivity, productivity, and innovation \citep{Nti_Isaac}. Globally, electricity 
+demand is anticipated to increase substantially, with a prominent rise in the share of 
+electricity expected to exceed 50\% of total final energy consumption by 2050 due to 
+changes associated with digitalization, electric vehicles, and a growing population, notably 
+in developing countries \citep{badal2019comparative,iea2023}. In Kenya, demand for 
+electricity increased by 5\% from a total of 2,293.95~GWh to 2,415.44~GWh, reflecting 
+the country's growing energy consumption \citep{epra2025}. Despite technological 
+advancements in renewable energy, fossil fuels still contributed to approximately 60\% of 
+global electricity generation, a trend that continued to exacerbate climate change 
+\citep{iea2023,un_renewable_energy}.
+
+Universities are significant electricity consumers, operating almost continuously across 
+laboratories, dormitories, classrooms, and administrative offices \citep{Azizi2020,Hong2011}. 
+Their energy demands are comparable to those of small cities and position them as 
+significant contributors to institutional carbon emissions \citep{Hong2011,un_climate_uncharted_2022}. 
+At the same time, universities represented a real opportunity to lead the shift toward energy 
+transition, advancing sustainable energy solutions and innovations in the way electricity is 
+consumed \citep{QUEVEDO2024108185,YOSHIDA20171,EVANGELINOS20091154}. Machine 
+learning techniques emerged as powerful tools for analysing the historic wealth of energy 
+data held by universities, encompassing neural networks, support vector machines, and 
+ensemble models \citep{ALSAMRAEE2025101769,roman2021systematic,ZHOU2023101160}.
+
+Traditional forecasting models such as ARIMA and Prophet had long served as the backbone 
+of electricity demand prediction \citep{konto_arimavsml,guo_prophetsvr}, relying on 
+historical patterns, seasonality, and calendar effects. However, these models faced 
+significant limitations when confronted with structural breaks and anomalous periods that 
+disrupted established consumption patterns. The COVID-19 pandemic induced unprecedented 
+structural breaks in historical consumption patterns through factors such as building 
+closures, remote learning, and reduced occupancy \citep{jamia2020}, rendering pre-trained 
+forecasting models reliant on stable seasonal and calendar effects significantly inaccurate 
+as historical trends became unreliable \citep{WAHEED2024101426,TODESCHI2022103896}. 
+In response to these limitations, hybrid models combining traditional statistical approaches 
+with machine learning techniques gained prominence. Models such as LSTM-ARIMA and 
+SVM-ARIMA leveraged the interpretability and seasonal pattern recognition of traditional 
+methods while incorporating the nonlinear modelling capabilities of machine learning 
+algorithms, offering superior performance by capturing both linear and nonlinear 
+dependencies in electricity consumption data 
+\citep{amirkhalilisvmarima,sennesetlstmarima2021}.
+
+This study addressed two critical issues in electricity consumption forecasting: first, 
+whether hybrid models (LSTM-ARIMA, SVM-ARIMA) outperformed traditional models 
+(ARIMA) under normal conditions; and second, how various anomaly mitigation strategies 
+affected the relative performance of both traditional and hybrid models. Three strategies for 
+addressing COVID-19-induced anomalies were evaluated: exclusion of pandemic-period 
+data, LSTM-based imputation leveraging pre-pandemic sequences to predict and substitute 
+anomalous values, and replacement of the pandemic period with the previous year's 
+consumption data. Through comprehensive comparative analysis, this study quantified the 
+baseline performance differences between traditional and hybrid models, assessed how 
+anomaly mitigation strategies differentially impacted each model type, and determined 
+whether the computational complexity of hybrid models translated into meaningful 
+improvements in forecasting accuracy. The findings advanced methodologies resilient to 
+systemic shocks and provided a framework for selecting optimal forecasting approaches 
+under various conditions, ultimately contributing to more efficient energy management in 
+institutional settings.
+
+%********************************** Section 1.2 ********************************
+\section{Problem statement}
+
+Universities are significant electricity consumers, with higher institutions in the United 
+States alone consuming over 76~billion~kWh annually, necessitating accurate forecasting 
+for efficiency, cost control, and carbon footprint reduction \citep{Hong2011}. Traditional 
+statistical models such as ARIMA were effective within stable operational contexts 
+\citep{konto_arimavsml}, while hybrid approaches such as LSTM-ARIMA and SVM-ARIMA 
+demonstrated improvements in capturing nonlinear patterns and complex dependencies 
+\citep{amirkhalilisvmarima,roman-port2021}. However, the COVID-19 pandemic introduced 
+unprecedented structural breaks through campus closures and occupancy reductions of 
+10--20\%, causing forecast errors to increase by up to 300\% during peak disruptions 
+\citep{Siksnelyte2021,TODESCHI2022103896,WAHEED2024101426}. The continuing presence 
+of pandemic-induced anomalies in historical datasets contaminated model training processes, 
+affecting calibration and reducing confidence in post-pandemic forecasts across all modelling 
+approaches.
+
+Despite these challenges, the literature lacked systematic methodologies for handling 
+structural breaks in electricity forecasting models \citep{SVOBODA2024111099}. No 
+comprehensive framework existed that compared how different anomaly mitigation strategies 
+differentially impacted the relative performance advantages of traditional versus hybrid 
+models, leaving energy managers uncertain about optimal model selection and data treatment 
+strategies for post-pandemic forecasting scenarios. This research systematically addressed 
+these gaps through comprehensive comparative analysis of traditional models (ARIMA) 
+versus hybrid models (LSTM-ARIMA, SVM-ARIMA) across three anomaly mitigation 
+strategies: pandemic period exclusion, LSTM-based imputation, and synthetic data 
+replacement. The study established performance benchmarks under normal and disrupted 
+conditions, determined model resilience during structural breaks, and provided 
+evidence-based frameworks for optimal model selection and anomaly treatment in 
+institutional energy forecasting.
+
+%********************************** Section 1.3 ********************************
+\section{General objective}
+
+This study aimed to systematically compare the forecasting performance of traditional 
+statistical models (ARIMA) against hybrid models (LSTM-ARIMA, SVM-ARIMA) for 
+university electricity consumption forecasting.
+
+%********************************** Section 1.4 ********************************
+\section{Specific objectives}
+
+\begin{itemize}
+    \item[i.] To compare the baseline forecasting performance of traditional models (ARIMA) 
+    against hybrid models (LSTM-ARIMA, SVM-ARIMA) under normal operating conditions 
+    using pre-pandemic electricity consumption data.
+
+    \item[ii.] To evaluate three anomaly mitigation strategies for addressing COVID-19 
+    disruptions in electricity consumption datasets.
+
+    \item[iii.] To assess the differential impact of anomaly mitigation strategies on the 
+    relative performance of traditional versus hybrid forecasting models.
+
+    \item[iv.] To deploy an interactive energy-monitoring dashboard for visualising and 
+    forecasting university electricity consumption.
+\end{itemize}
+
+%********************************** Section 1.5 ********************************
+\section{Justification of the study}
+
+The rationale for the research was the high rate of systematic interruptions resulting in structural breaks in energy consumption patterns. 
+In addition to the COVID-19 pandemic, universities now face potential disruptions due to economic conditions and new technologies that can significantly disrupt their operations. 
+Creating energy forecasting methods that remained viable during these interruptions was important to continue progress toward renewable energy goals. At the time of this research, the literature did not contain systematic approaches for understanding and accounting for structural breaks when forecasting electricity.
+ Thus, energy managers were often left to make decisions about model selection and treatment of data in post-pandemic forecast scenarios without direction. 
+ This unavailability of methods for understanding structural breaks inhibited the ability of organizations to manage energy efficiently. 
+ Although the study was not limited to university settings, it also applies to other large electric consumers such as hospitals and commercial buildings that have experienced structural breaks in their data due to similar circumstances.
+  By improving forecasting accuracy for these organizations, this research has the potential to support broader climate action commitments and enhance the effectiveness of energy grid management.
+
+%********************************** Section 1.6 ********************************
+\section{Significance of the study}
+Using both conventional statistical models as well as hybrid methods to forecast electricity usage in institutions impacted by C19; assessing the effectiveness of various methods for mitigating anomalies to aid in energy efficiency, reducing costs associated with electric usage and reducing carbon emissions; 
+developing a methodology that is possible to use forward to build systems to advance the use of energy forecasting methods that are resilient to systemic shocks; and creating a comprehensive framework that provides a means to account for periods of structural breaks in consumption data.
+
+The information will be used to help university administrators make better informed decisions on how best to use their available resources to optimize energy efficiency, reduce costs and reduce carbon emissions.
+ This study supports universities in adapting to changing operational realities while still working toward renewable energy transitions and sustainability goals. 
+ The comparative framework can also assist universities in developing long-range strategic plans for managing energy use.
+
+This study also supports climate action through increasing the accuracy of energy forecasts provided to large customers.
+ In addition, this research created an interactive energy monitoring dashboard to enable institutions to have a better view of the energy use and future forecasts of electricity.

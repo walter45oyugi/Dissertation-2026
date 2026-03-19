@@ -1,0 +1,501 @@
+%!TEX root = ../thesis.tex
+%*******************************************************************************
+%****************************** Third Chapter **********************************
+%*******************************************************************************
+\chapter{Methodology}\label{Chap3}
+
+\ifpdf
+    \graphicspath{{Chapter3/Figs/Raster/}{Chapter3/Figs/PDF/}{Chapter3/Figs/}}
+\else
+    \graphicspath{{Chapter3/Figs/Vector/}{Chapter3/Figs/}}
+\fi
+
+\section{Research design}
+This study employed a quantitative comparative design to evaluate the performance of 
+traditional statistical models against hybrid machine learning models for predicting 
+electricity consumption in a university setting. The methodology followed the 
+Cross-Industry Standard Process for Data Mining (CRISP-DM) framework, structured 
+across two analytical phases: a baseline performance phase that evaluated all three models 
+under normal and disrupted conditions, and an anomaly mitigation phase that assessed the 
+differential impact of three data treatment strategies on model accuracy. The comparative 
+design enabled practitioners to make informed decisions on forecasting methodology 
+selection based on data characteristics and operational requirements.
+\section{Business understanding}
+Universities are among the most energy-intensive institutional facilities, with their
+electricity consumption driven by complex occupancy patterns, academic calendar cycles,
+and multi-functional building operations spanning laboratories, classrooms, dormitories,
+and administrative offices \citep{Hong2011,Azizi2020}. Accurate electricity consumption
+forecasting is central to effective institutional energy management, enabling procurement
+optimisation, demand response activation, and the credible pursuit of carbon reduction
+targets \citep{YOSHIDA20171}. Traditional statistical forecasting models such as ARIMA
+have historically served as the primary tools for this purpose, relying on stable historical
+patterns, seasonality, and calendar effects \citep{konto_arimavsml}.
+ 
+The COVID-19 pandemic fundamentally disrupted this operational context. Campus
+closures, transitions to remote learning, and occupancy reductions of between 10\%
+and 20\% altered the statistical properties of university electricity consumption time
+series almost instantaneously \citep{TODESCHI2022103896,WAHEED2024101426}.
+Pre-trained forecasting models, calibrated on stable pre-pandemic seasonal patterns,
+became severely miscalibrated, with documented forecast errors increasing by up to
+300\% during peak disruption periods \citep{Siksnelyte2021}. The pandemic period
+also left a lasting contamination problem: historical datasets spanning the pandemic
+now contained anomalous segments that, if included uncritically in model training,
+degraded forecast calibration for current and future operational conditions
+\citep{SVOBODA2024111099}.
+ 
+This study responded to that challenge by developing a systematic, evidence-based
+comparative framework that addressed two critical questions facing institutional energy
+managers: first, whether hybrid machine learning models (LSTM-ARIMA, SVM-ARIMA)
+inherently outperformed traditional statistical models (ARIMAX) under normal campus
+operating conditions; and second, how different anomaly mitigation strategies ---
+pandemic period exclusion, synthetic data replacement, and LSTM-based imputation ---
+differentially affected the relative forecasting performance of traditional and hybrid
+models under structurally disrupted conditions. The findings were operationalised
+through a Django-based interactive energy monitoring dashboard deployed for use by
+Strathmore University's energy management team, translating the comparative analysis
+into a practical decision-support tool for institutional energy managers.
+\section{Study population and sampling strategy}
+
+\subsection{Population domain}
+The study population comprised hourly electricity consumption records from Strathmore 
+University's main campus facilities spanning April 2016 to October 2021. This temporal 
+domain was strategically selected to capture both pre-pandemic operational patterns 
+(April 2016 -- February 2020) and the COVID-19 disruption period (March 2020 -- 
+October 2021), enabling comprehensive analysis of structural breaks in consumption 
+behaviour. The forecasting target throughout the study was the active power consumption 
+variable recorded in kilowatts (kW) by the campus smart meter system.
+
+\subsection{Sample size determination}
+The study utilised approximately 47,000 valid hourly observations covering the 2016--2021 
+period, following the application of inclusion and exclusion criteria. This sample size 
+was scientifically justified based on temporal coverage requirements and statistical power 
+considerations for time series forecasting. The six-year observation window encompassed 
+multiple complete annual cycles, seasonal variations across all calendar months, a 
+pre-pandemic baseline period of approximately 48 months, and a disruption period of 
+approximately 22 months. This temporal coverage ensured that the models could 
+adequately learn both normal operational patterns and disruption-induced anomalies.
+
+For statistical rigour, the dataset was partitioned as follows. The training set comprised 
+pre-COVID data spanning April 2016 to December 2019. Two separate test sets were 
+constructed to enable direct measurement of performance degradation: Test~A covered 
+January 2020 to February 2020 (normal pre-COVID holdout), while Test~B covered 
+March 2020 to June 2020 (COVID-19 disruption period). For the anomaly mitigation 
+phase (Phase 2), a common evaluation holdout of July 2021 to October 2021 was used 
+across all four strategy conditions to ensure fair comparison. This sample size exceeded 
+the minimum requirements recommended by \citet{Hyndman2021} for seasonal time 
+series with multiple periodicities, including daily, weekly, and yearly patterns.
+
+\subsection{Inclusion and exclusion criteria}
+
+\subsubsection{Inclusion criteria}
+Data points were included in the analysis if they met specific conditions ensuring temporal 
+validity, measurement integrity, and physical plausibility. All records were required to fall 
+within the study period from April 2016 to October 2021, with electricity consumption 
+values captured through the campus smart meter system. Each observation was required to 
+have an associated timestamp in standard format (YYYY-MM-DD HH:MM:SS) to maintain 
+temporal sequence integrity. Consumption values were required to fall within technically 
+feasible ranges of 0--6,000~kWh per hour based on campus electrical capacity, and 
+contemporaneous solar generation measurements were required to be available for 
+corresponding hours.
+
+\subsubsection{Exclusion criteria}
+Data points were eliminated for reasons that would suggest that errors in measurement would have occurred, 
+or patterns of consumption exist artificially. Outage Hours are defined as the time when consumption readings show a sustained period of zero (0) due to the malfunctioning of the meter, as opposed to being in a genuine condition of zero load. 
+This was identified through the application of a dedicated outage flagging procedure and was excluded from the modelling phase.
+ Other records that had been recorded incorrectly, such as negative consumption values or where the recorded consumption value exceeded the maximum campus consumption capacity of 6000~kWh/hr, were not included due to there being a corrupt set of records. 
+ Redundant records caused by the invoicing/charging of data logging error(s) that produced duplicate timestamps were also removed in order to avoid generating any statistical bias. 
+
+ The complete dataset had approximately 47000 hourly, valid observations throughout the entire study period (approximately 96\% of all data available).
+
+\section{Data collection procedures}
+
+\subsection{Data source and authorisation}
+Electricity consumption data were obtained from Strathmore University's Energy 
+Management System with formal authorisation from the University Energy Manager 
+(authorisation letter dated 3rd December 2025). The data were provided in Microsoft 
+Excel format containing hourly records from a single smart meter serving the entire 
+campus, covering the period from April 2016 to October 2021. This centralised metering 
+approach ensured consistency in measurement methodology and eliminated potential 
+discrepancies that might arise from multiple data sources.
+
+The smart meter dataset provided comprehensive electrical characteristics capturing both 
+consumption patterns and power quality indicators. Table~\ref{tab:smart_meter_variables} 
+presents the complete list of variables in the dataset.
+
+\begin{longtable}{p{5.5cm}p{8.5cm}}
+    \caption{Smart meter dataset variables and descriptions} \label{tab:smart_meter_variables} \\
+    \toprule
+    \textbf{Variable} & \textbf{Description} \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{2}{c}{Table \ref{tab:smart_meter_variables} (continued)} \\
+    \toprule
+    \textbf{Variable} & \textbf{Description} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{2}{r}{Continued on next page...} \\
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    % Table Data
+    Datetime & Timestamp of measurement \\
+    Total cumulative energy (T1+T2) (kWh) & Total electricity consumption \\
+    T1 active energy (+) (kWh) & Active energy measurement for tariff period 1 \\
+    T2 active energy (+) (kWh) & Active energy measurement for tariff period 2 \\
+    Apparent power (+) (kVA) & Apparent power measurement \\
+    Active power (+) (kW) & Active power measurement (forecasting target) \\
+    Power factor (\%) & Power factor percentage \\
+    A phase current (A) & Current in phase A \\
+    B phase current (A) & Current in phase B \\
+    C phase current (A) & Current in phase C \\
+    A phase voltage (V) & Voltage in phase A \\
+    B phase voltage (V) & Voltage in phase B \\
+    C phase voltage (V) & Voltage in phase C \\
+\end{longtable}
+
+\section{Data preprocessing and quality assurance}
+
+\subsection{Timestamp correction}
+The raw smart meter data presented a critical quality issue: timestamps were recorded in 
+12-hour format without AM/PM markers, creating duplicate hour values per calendar day. 
+A bespoke timestamp correction procedure was implemented to reconstruct the correct 
+24-hour timeline. For each calendar day, observations were grouped and sorted by their 
+recorded sequence order, and AM/PM assignment was inferred from the occurrence rank 
+of each hour within the daily group. Special handling was applied to the hour 12 boundary 
+to correctly distinguish noon from midnight. Corrected 24-hour timestamps were then 
+merged onto a complete hourly timeline spanning the full study period, with any gaps in 
+the original record resulting in inserted rows flagged as outage observations. This 
+procedure ensured perfect temporal continuity across all 47,000+ hourly intervals.
+
+\subsection{Column reduction}
+Following timestamp correction, redundant and entirely missing columns were removed 
+from the dataset. Phase-level apparent power, phase-level active power, and phase-level 
+power factor columns were dropped as they contained no valid observations for the 
+campus meter used in this study. The original uncorrected timestamp column was also 
+removed, leaving the corrected datetime as the sole temporal index. The retained columns 
+included the forecasting target (active power in kW), cumulative energy registers, 
+apparent power, overall power factor, phase currents, and phase voltages.
+
+\subsection{Physics-aware missing value imputation}
+A nine-stage physics-aware imputation pipeline was implemented to handle missing 
+values, prioritising electrical engineering relationships over simple statistical interpolation. 
+The pipeline proceeded as follows. First, outage hours were identified and removed from 
+the modelling dataset, with energy registers forward-filled during outage periods and 
+power, current, and voltage variables set to zero. Second, the dataset was resampled to a 
+continuous hourly frequency, with any remaining gaps becoming explicit NaN values. 
+Third, active power was reconstructed from apparent power and power factor where 
+possible using the physical relationship $P = S \times PF/100$. Fourth, missing active 
+power values were estimated from energy increments using $\Delta E$ (kWh) where 
+cumulative energy registers were available. Fifth, seasonal median imputation stratified by hour of day and day of week — was applied to missing voltage and current 
+values. Sixth, the same seasonal median approach was applied to any remaining missing 
+power variables. Seventh, forward and backward fill were applied to edge gaps not 
+exceeding 24 consecutive hours. Eighth, linear interpolation was applied to short gaps 
+of two hours or fewer. Ninth, physical constraints were enforced throughout to prevent 
+physiclaly impossible values such as negative power consumption or power factor 
+exceeding 100\%.
+
+\subsection{Exogenous variable exclusion}
+The study proposal identified weather variables (temperature, humidity, wind speed) and 
+solar generation as candidate exogenous regressors. Both were excluded from the final 
+models for justified reasons. Solar generation logs from the campus photovoltaic system 
+were incomplete across the study period and could not be reliably merged with the 
+consumption series. Weather variables were excluded because Kenya's equatorial climate 
+produces low seasonal temperature variation (approximately 4$^\circ$C annual range in 
+Nairobi), meaning weather exerted minimal influence on institutional electricity 
+consumption compared to occupancy and academic calendar effects 
+\citep{Azizi2020,kim_occupancy2017}. Weather exclusion is acknowledged as a 
+limitation of the study and is discussed further in Chapter~5.
+
+\subsection{Feature engineering}
+Derived features were created to enhance model performance by capturing temporal 
+patterns and consumption cycles. Temporal features extracted from the datetime index 
+included hour of day (0--23), day of week (0--6, where 0 represents Monday), month 
+(1--12), year, day of year, week of year, and a binary weekend indicator.
+
+In place of SARIMA seasonal orders, which are computationally infeasible at $m = 168$ 
+(weekly) on 32,000+ observations, Fourier terms were used to parameterise multiple 
+seasonality. Following \citet{Hyndman2021}, sine and cosine Fourier pairs were 
+generated for two seasonal periods: daily (period = 24 hours, $K = 3$ harmonics) and 
+weekly (period = 168 hours, $K = 5$ harmonics), yielding 16 Fourier regressors in total. 
+Calendar dummy variables were added to capture academic breaks and public holidays, 
+resulting in a combined exogenous regressor matrix of Fourier terms and calendar 
+dummies that was used alongside the ARIMAX model throughout both phases of the 
+study.
+
+Autoregressive lag features (lag-1 through lag-24) and rolling statistics (24-hour and 
+168-hour moving averages and standard deviations) were constructed for use in the 
+machine learning components of the hybrid models.
+
+\section{Structural break detection}
+Prior to model fitting, structural break detection was conducted on the full active power 
+series to formally confirm the presence and timing of COVID-19-induced disruption. 
+Statistical tests employed included the Augmented Dickey-Fuller (ADF) test for 
+stationarity, the Chow test for a suspected break at 1~March 2020, and the CUSUM 
+test applied to OLS residuals. These tests were used to provide empirical justification 
+for the research design, validate the pre-pandemic / disruption / recovery period 
+definitions, and confirm the need for anomaly mitigation strategies.
+
+\section{Autoregressive integrated moving average with exogenous regressors (ARIMAX) model}
+The study implemented ARIMAX (AutoRegressive Integrated Moving Average with 
+eXogenous regressors) as the traditional baseline forecasting model. The ARIMAX 
+framework extended the standard ARIMA specification by incorporating the Fourier 
+and calendar exogenous regressors described in Section~3.4.5, allowing the model to 
+capture multiple seasonal periodicities parsimoniously. The Box-Jenkins methodology 
+was followed for model identification, parameter estimation, and diagnostic checking 
+\citep{boxjenkins2013}, with optimal parameters $(p,d,q)$ selected using the Akaike 
+Information Criterion (AIC) \citep{Hyndman2021}.
+
+Model order selection was performed using \texttt{auto\_arima} from the \texttt{pmdarima} 
+library, applied once to the pre-COVID training data with \texttt{seasonal=False} (since 
+seasonality was captured by the Fourier regressors) and with search bounds of $p \in 
+[1,4]$, $q \in [1,4]$, and $d = 0$. The procedure selected ARIMA$(3,0,2)$ based on 
+minimum AIC (AIC = 284,478), and this order was locked for all subsequent model 
+fittings across both phases of the study.
+
+Let $Y_t$ be the time series at time $t$, and let $L$ be the lag operator such that 
+$LY_t = Y_{t-1}$. The general form of the ARIMAX model is:
+
+\begin{equation}\label{eq:arimax}
+\left(1 - \sum_{i=1}^{p} \phi_i L^i \right)(1 - L)^d Y_t = c + \mathbf{x}_t^{\top}\boldsymbol{\beta} + \left(1 + \sum_{j=1}^{q} \theta_j L^j \right)\varepsilon_t
+\end{equation}
+
+where $\phi_i$ are autoregressive coefficients, $\theta_j$ are moving average coefficients, 
+$\varepsilon_t$ is white noise, $c$ is a constant term, $\mathbf{x}_t$ is the vector of 
+exogenous regressors (Fourier terms and calendar dummies), and $\boldsymbol{\beta}$ 
+is the corresponding coefficient vector. The model was implemented using the 
+\texttt{statsmodels} ARIMA class in Python.
+
+\section{Hybrid models}
+\label{sec:hybrid_models}
+
+The hybrid models integrated the interpretability and statistical foundation of the 
+ARIMAX linear baseline with the nonlinear pattern recognition capabilities of machine 
+learning methods. Both hybrid architectures followed the same sequential decomposition 
+paradigm: ARIMAX captured the linear temporal structure of the consumption series, 
+and the machine learning component was trained exclusively on the ARIMAX residuals 
+to model the remaining nonlinear signal. The final hybrid prediction combined both 
+components through an adaptive weighting mechanism.
+
+\subsection{LSTM-ARIMA hybrid model}
+\label{subsec:lstm_arima}
+
+The LSTM-ARIMA hybrid model employed a two-stage sequential decomposition 
+approach where ARIMAX captured linear temporal dependencies and a Long Short-Term 
+Memory (LSTM) network modelled residual nonlinear patterns \citep{sennesetlstmarima2021}. 
+Its shown in \eqref{eq:lstm_linear}--\eqref{eq:nonlinear} respectively.
+
+\textbf{Stage 1: Linear component extraction.}
+The ARIMAX$(3,0,2)$ model captured the linear structure of the time series, producing 
+fitted values $L_t$ and training residuals $R_t$:
+
+\begin{align}
+L_t &= \phi_{1}L_{t-1} + \phi_{2}L_{t-2} + \phi_{3}L_{t-3} 
+       + \theta_{1}\varepsilon_{t-1} + \theta_{2}\varepsilon_{t-2} 
+       + \mathbf{x}_t^{\top}\boldsymbol{\beta} + \varepsilon_t \label{eq:lstm_linear}\\
+R_t &= Y_t - L_t \label{eq:residual}
+\end{align}
+
+\textbf{Stage 2: Nonlinear residual modelling.}
+The LSTM network was trained on the standardised ARIMAX residuals using a lookback 
+window of 24 lags (one full daily cycle) as input:
+
+\begin{align}
+h_t &= \mathrm{LSTM}(R_{t-24:t-1},\, \theta_{\mathrm{LSTM}}) \label{eq:lstm_hidden}\\
+N_t &= W_o \times h_t + b_o \label{eq:nonlinear}
+\end{align}
+
+where $h_t$ is the LSTM hidden state and $N_t$ is the predicted nonlinear component.
+
+The LSTM architecture comprised two stacked layers (64 units followed by 32 units) 
+with Dropout regularisation (rate = 0.2) applied after each layer to prevent overfitting. 
+A final Dense output layer produced single-step residual predictions. The three 
+information-control gates, namely forget gate, input gate, and output gate, are given in 
+\eqref{eq:forget_gate}--\eqref{eq:hidden_state} respectively.
+
+\begin{equation}\label{eq:forget_gate}
+f_t = \sigma(W_f[h_{t-1}, x_t] + b_f)
+\end{equation}
+
+\begin{align}
+i_t &= \sigma(W_i[h_{t-1}, x_t] + b_i) \label{eq:input_gate}\\
+\tilde{C}_t &= \tanh(W_C[h_{t-1}, x_t] + b_C) \label{eq:cell_candidate}
+\end{align}
+
+\begin{align}
+o_t &= \sigma(W_o[h_{t-1}, x_t] + b_o) \label{eq:output_gate}\\
+C_t &= f_t \odot C_{t-1} + i_t \odot \tilde{C}_t \label{eq:cell_state}\\
+h_t &= o_t \odot \tanh(C_t) \label{eq:hidden_state}
+\end{align}
+
+The model was trained using the Adam optimiser with a batch size of 64, for up to 30 
+epochs with early stopping (patience = 5, restoring best weights) and a 10\% validation 
+split. Residuals were standardised prior to training using \texttt{StandardScaler} and 
+inverse-transformed after prediction to restore original kW scale. The final hybrid 
+prediction is given in \eqref{eq:lstm_final}.
+
+\begin{equation}\label{eq:lstm_final}
+\hat{Y}_t = L_t + N_t
+\end{equation}
+
+\subsection{SVM-ARIMA hybrid model}
+\label{subsec:svm_arima}
+
+The SVM-ARIMA hybrid model combined Support Vector Regression (SVR) with the 
+ARIMAX linear component through the same decomposition framework, leveraging the 
+kernel-based nonlinear mapping capabilities of SVR \citep{amirkhalilisvmarima}.
+The process was as follows:
+
+\textbf{Stage 1: ARIMAX linear component.}
+Identical to the procedure described in Section~\ref{subsec:lstm_arima}. The same 
+fitted ARIMAX$(3,0,2)$ model was used, producing the same training residuals $R_t$.
+
+\textbf{Stage 2: SVR nonlinear component.}
+The SVR was trained on the ARIMAX residuals using a Radial Basis Function (RBF) 
+kernel. The SVR prediction for each time step mapped the lagged residual features 
+through the kernel and is shown in \eqref{eq:svr_kernel}:
+
+\begin{equation}\label{eq:svr_kernel}
+N_t = \sum_{i} (\alpha_i - \alpha_i^{*})\, K(x_i, x_t) + b
+\end{equation}
+
+where $\alpha_i$ and $\alpha_i^{*}$ are Lagrange multipliers, 
+$K(x_i, x_t) = \exp(-\gamma \|x_i - x_t\|^2)$ is the RBF kernel, and $b$ is the 
+bias term.
+
+The SVR input feature vector comprised 24 lagged residual values (one full daily cycle), 
+consistent with the LSTM lookback window as shown in \eqref{eq:svr_input}:
+
+\begin{equation}\label{eq:svr_input}
+x_t = [R_{t-1}, R_{t-2}, \dots, R_{t-24}]
+\end{equation}
+
+Both the feature matrix and the target residuals were standardised prior to SVR fitting 
+and inverse-transformed after prediction.
+
+\subsubsection{SVR hyperparameters and subsampling}
+
+SVR training complexity scales as $\mathcal{O}(n^2)$ to $\mathcal{O}(n^3)$, making 
+full training on 32,000+ observations computationally infeasible. Following 
+recommendations in the scalability literature, an evenly spaced subsample of 5,000 
+observations (approximately 208 days) was used for SVR fitting, preserving 
+temporal diversity while remaining tractable. The SVR hyperparameters were set as: 
+kernel = RBF, $C = 10$, $\varepsilon = 0.1$, $\gamma = $ \texttt{scale}. The 
+model was implemented using \texttt{scikit-learn}'s \texttt{SVR} class.
+
+\subsection{Adaptive weighting mechanism}
+\label{subsec:adaptive_weighting}
+
+Both hybrid models combined the linear (ARIMAX) and nonlinear (LSTM or SVR) 
+components using an adaptive weighting mechanism, where the contribution of each 
+component was proportional to its inverse in-sample variance \citep{amirkhalilisvmarima}. 
+Lower residual variance on training data resulted in a higher weight for that component 
+as shown in \eqref{eq:adaptive_weight}--\eqref{eq:w2}:
+
+\begin{equation}\label{eq:adaptive_weight}
+\hat{Y}_t = w_1(t) \times L_t + w_2(t) \times N_t
+\end{equation}
+
+Weights were determined through performance-based adaptation:
+\begin{align}
+w_1(t) &= \frac{\exp(-\sigma^2_L)}{\exp(-\sigma^2_L) + \exp(-\sigma^2_N)} \label{eq:w1}\\[4pt]
+w_2(t) &= \frac{\exp(-\sigma^2_N)}{\exp(-\sigma^2_L) + \exp(-\sigma^2_N)} \label{eq:w2}
+\end{align}
+
+where $\sigma^2_L$ and $\sigma^2_N$ denote the in-sample variance of the linear and 
+nonlinear residuals respectively.
+
+\section{Experimental protocol and evaluation framework}
+\label{sec:experimental_protocol}
+
+The research was structured into two phases. In Phase~1 (baseline performance), all 
+three models were trained on the pre-COVID dataset and used to generate forecasts for 
+two separate test periods: Test~A covered a normal pre-COVID holdout spanning 
+January to February 2020, while Test~B covered the COVID-19 disruption period from 
+March to June 2020. This setup allowed performance degradation to be measured 
+directly, moving from stable to disrupted conditions without any retraining.
+
+Second Phase (anomaly mitigation) took a different approach, evaluating four training 
+conditions: no mitigation as a negative control, Strategy~1 which excluded the pandemic 
+period, Strategy2 which substituted synthetic data, and Strategy~3 which applied 
+LSTM-based imputation. Each condition required full retraining of all three models on 
+the treated dataset. To keep comparisons fair, all four conditions were tested against 
+the same holdout period running from July to October 2021, so any differences in 
+forecast accuracy could be traced back to how the training data was handled rather 
+than to which period was being predicted.
+
+A third phase introduced statistical testing, using the Diebold-Mariano (DM) test 
+with the Harvey-Leybourne-Newbold small-sample correction to determine whether 
+observed performance differences between models were statistically meaningful 
+\citep{COSTANTINI2021445}. Within second phase, two comparison sets were run: Set~A 
+looked at model-to-model differences within each strategy to identify the best-performing 
+model under each treatment, while Set~B examined strategy-to-strategy differences 
+within each model to identify the most effective data treatment for a given model.
+
+Regarding cross-validation, Phase~1 employed an expanding window approach with 
+three folds on the pre-COVID training data, though this was feasible only for ARIMAX. 
+Running the same procedure for the LSTM and SVR models was not practical given 
+that each fold required between six and eight hours of training time, so those models 
+were assessed using the fixed holdout sets alone. This constraint is acknowledged as 
+a limitation and is revisited in Chapter~6.
+
+\subsection{Evaluation metrics}
+
+Model performance was assessed using four complementary error measures as shown in 
+\eqref{eq:rmse}--\eqref{eq:mae}:
+
+\begin{equation}\label{eq:rmse}
+\mathrm{RMSE} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (\hat{y}_i - y_i)^2}
+\end{equation}
+
+\begin{equation}\label{eq:mae}
+\mathrm{MAE} = \frac{1}{N} \sum_{i=1}^{N} |\hat{y}_i - y_i|
+\end{equation}
+
+\section{Anomaly mitigation strategies}
+\label{sec:mitigation}
+
+Three strategies were developed to deal with the COVID-19 contamination window 
+(March 2020 -- January 2021) in the historical training data. A no-mitigation negative 
+control condition was also included, in which all models were retrained on the full 
+contaminated dataset without any adjustment, serving as a reference point for 
+measuring the benefit of each strategy.
+
+\textbf{Strategy 1: Exclusion.} The simplest approach involved dropping the pandemic 
+period from the training data entirely, leaving only the pre-COVID observations from 
+April 2016 to February 2020. The reasoning behind this was that patterns recorded 
+before the pandemic were likely more representative of normal campus operations than 
+anything captured during the disruption. The trade-off, however, is that the models 
+received no exposure to consumption behaviour after 2020 
+\citep{TODESCHI2022103896,SVOBODA2024111099}.
+
+\textbf{Strategy 2: Synthetic Replacement.} Rather than discarding the contaminated 
+period, each affected timestamp was replaced with the reading from the same hour and 
+day of week recorded one year earlier in 2019. Where leap-year mismatches created 
+gaps, a nearest-neighbour fallback was used to fill in the missing values. This kept 
+the training series at its full length, which matters particularly for the LSTM model 
+since it tends to benefit from having more data, while swapping out the anomalous 
+COVID signal for the most recent available normal-year equivalent.
+
+\textbf{Strategy 3: LSTM Imputation.} The third strategy took a more model-driven 
+approach, using the Phase~1 LSTM-ARIMA model to generate a counterfactual 
+consumption series for the contamination window. Since that model had been trained 
+entirely on pre-pandemic data, it had no exposure to the disruption period. For each 
+hour in the window, the ARIMAX component produced a linear forecast, and the LSTM 
+then estimated the residual by drawing on a rolling buffer of the 24 most recently 
+imputed values rather than any actual COVID-period readings. The final imputed value 
+was the sum of these two components, with negative values clipped to zero to maintain 
+physical plausibility. The goal was to construct a series that reflected what consumption 
+might have looked like under normal conditions, thereby removing the pandemic 
+distortion without simply repeating historical data \citep{sennesetlstmarima2021}.
+
+\section{Deployment and visualisation}
+\label{sec:deployment}
+
+An interactive energy-monitoring dashboard was developed and deployed using the 
+Django web framework to operationalise the research findings and support ongoing 
+energy management at Strathmore University.

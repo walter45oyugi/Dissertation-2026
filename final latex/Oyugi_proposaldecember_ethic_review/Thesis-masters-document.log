@@ -1,0 +1,2653 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.15)  19 MAR 2026 09:01
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./Thesis-masters-document.tex
+(Thesis-masters-document.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(Classes/PhDThesisPSnPDF.cls
+
+LaTeX Warning: You have requested document class `Classes/PhDThesisPSnPDF',
+               but the document class provides `PhDThesisPSnPDF'.
+
+Document Class: PhDThesisPSnPDF 2016/04/23 A PhD thesis class file by Krishna K
+umar (v2.3.1)
+https://github.com/kks32/phd-thesis-template/
+
+Class PhDThesisPSnPDF Warning: Bibliography selection conflict: A bibliography 
+style aleady specified. Please check the document class options in case you hav
+e defined two bibliography styles. on input line 238.
+
+(C:\Program Files\MiKTeX\tex/latex/base\book.cls
+Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Program Files\MiKTeX\tex/latex/base\bk12.clo
+File: bk12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@chapter=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(C:\Program Files\MiKTeX\tex/latex/graphics\lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Program Files\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(C:\Program Files\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+)))
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/setspace\setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+(C:\Program Files\MiKTeX\tex/latex/tools\calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count284
+\calc@Bcount=\count285
+\calc@Adimen=\dimen149
+\calc@Bdimen=\dimen150
+\calc@Askip=\skip51
+\calc@Bskip=\skip52
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count286
+\calc@Cskip=\skip53
+)
+(C:\Program Files\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+(C:\Program Files\MiKTeX\tex/generic/iftex\ifpdf.sty
+Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
+
+(C:\Program Files\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+(C:\Program Files\MiKTeX\tex/generic/iftex\ifxetex.sty
+Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/tocbibind\tocbibind.sty
+Package: tocbibind 2010/10/13 v1.5k extra ToC listings
+Package tocbibind Info: The document has chapter divisions on input line 50.
+
+
+Package tocbibind Note: Using chapter style headings, unless overridden.
+
+) (C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/appendix\appendix.sty
+Package: appendix 2020/02/08 v1.2c extra appendix facilities
+\c@@pps=\count287
+\c@@ppsavesec=\count288
+\c@@ppsaveapp=\count289
+)
+(C:\Program Files\MiKTeX\tex/latex/graphics\color.sty
+Package: color 2025/01/14 v1.3e Standard LaTeX Color (DPC)
+
+(C:\Program Files\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package color Info: Driver file: pdftex.def on input line 149.
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\dvipsnam.def
+File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
+)
+(C:\Program Files\MiKTeX\tex/latex/graphics\mathcolor.ltx))
+(C:\Program Files\MiKTeX\tex/latex/epstopdf-pkg\epstopdf.sty
+Package: epstopdf 2020-01-24 v2.11 Conversion with epstopdf on the fly (HO)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/infwarerr\infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/grfext\grfext.sty
+Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/kvdefinekeys\kvdefinekeys.st
+y
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)) (C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+
+(C:\Program Files\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+))
+(C:\Program Files\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+(C:\Program Files\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 504.
+
+(C:\Program Files\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+)))
+(C:\Program Files\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+\Gin@req@height=\dimen151
+\Gin@req@width=\dimen152
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/datetime\datetime.sty
+Package: datetime 2015/03/20 v2.60 Date Time Package
+
+(C:\Program Files\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count290
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/fmtcount\fmtcount.sty
+Package: fmtcount 2025/12/02 v3.12 Displaying the values of LaTeX counters (NT,
+VB,NE)
+
+(C:\Program Files\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(C:\Program Files\MiKTeX\tex/generic/xkeyval\xkeyval.tex
+(C:\Program Files\MiKTeX\tex/generic/xkeyval\xkvutils.tex
+\XKV@toks=\toks18
+\XKV@tempa@toks=\toks19
+)
+\XKV@depth=\count291
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/fmtcount\fcprefix.sty
+Package: fcprefix 2012/09/28
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/fmtcount\fcnumparser.sty
+Package: fcnumparser 2017/06/15
+\fc@digit@counter=\count292
+))
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks20
+\ex@=\dimen153
+)
+\c@padzeroesN=\count293
+\fc@tmpcatcode=\count294
+\@DT@modctr=\count295
+\@ordinalctr=\count296
+\@orgargctr=\count297
+\@strctr=\count298
+\@tmpstrctr=\count299
+\@DT@loopN=\count300
+\@DT@X=\count301
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/datetime\datetime-defaults.sty
+Package: datetime-defaults 2013/09/10
+)
+\@day=\count302
+\@month=\count303
+\@year=\count304
+\c@HOUR=\count305
+\c@HOURXII=\count306
+\c@MINUTE=\count307
+\c@TOHOUR=\count308
+\c@TOMINUTE=\count309
+\c@SECOND=\count310
+\currenthour=\count311
+\currentminute=\count312
+\currentsecond=\count313
+Package datetime Info: No datetime.cfg file found, using default settings on in
+put line 308.
+\@dtctr=\count314
+\dayofyear=\count315
+\dayofweek=\count316
+LaTeX Info: Redefining \today on input line 736.
+\dt@a=\toks21
+\dt@b=\toks22
+)
+\PHD@hour=\count317
+\PHD@minute=\count318
+ (C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/natbib\natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip54
+\bibsep=\skip55
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count319
+)
+(C:\Program Files\MiKTeX\tex/latex/base\textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/psnfss\mathptmx.sty
+Package: mathptmx 2020/03/25 PSNFSS-v9.3 Times w/ Math, improved (SPQR, WaS) 
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 28.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/ztmcm/m/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/ztmcm/m/n on input line 28.
+LaTeX Font Info:    Redeclaring symbol font `letters' on input line 29.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/ztmcm/m/it on input line 29.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/ztmcm/m/it on input line 29.
+LaTeX Font Info:    Redeclaring symbol font `symbols' on input line 30.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/ztmcm/m/n on input line 30.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/ztmcm/m/n on input line 30.
+LaTeX Font Info:    Redeclaring symbol font `largesymbols' on input line 31.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/ztmcm/m/n on input line 31.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/ztmcm/m/n on input line 31.
+\symbold=\mathgroup4
+\symitalic=\mathgroup5
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/ptm/bx/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/ptm/bx/n on input line 34.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/ptm/m/it on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/ptm/m/it on input line 35.
+LaTeX Info: Redefining \hbar on input line 50.
+)
+PhDThesisPSnPDF: Using Times Roman font
+(C:\Program Files\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks23
+\inpenc@posthook=\toks24
+)
+(C:\Program Files\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 11
+6.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/psnfss\t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+))
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/microtype\microtype.sty
+Package: microtype 2025/07/09 v3.2b Micro-typographical refinements (RS)
+\MT@toks=\toks25
+\MT@tempbox=\box53
+\MT@count=\count320
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1087.
+LaTeX Info: Redefining \leftprotrusion on input line 1088.
+\MT@prot@toks=\toks26
+LaTeX Info: Redefining \rightprotrusion on input line 1107.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen154
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count321
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/microtype\microtype-pdftex.def
+File: microtype-pdftex.def 2025/07/09 v3.2b Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip56
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+ (C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/microtype\microtype.cfg
+File: microtype.cfg 2025/07/09 v3.2b microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+)
+(C:\Program Files\MiKTeX\tex/generic/pdftex\glyphtounicode.tex)
+(C:\Program Files\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup6
+\symAMSb=\mathgroup7
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip57
+
+For additional information on amsmath, use the `?' option.
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+)
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen155
+)
+(C:\Program Files\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count322
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count323
+\leftroot@=\count324
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count325
+\DOTSCASE@=\count326
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box54
+\strutbox@=\box55
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen156
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count327
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count328
+\dotsspace@=\muskip17
+\c@parentequation=\count329
+\dspbrk@lvl=\count330
+\tag@help=\toks27
+\row@=\count331
+\column@=\count332
+\maxfields@=\count333
+\andhelp@=\toks28
+\eqnshift@=\dimen157
+\alignsep@=\dimen158
+\tagshift@=\dimen159
+\tagwidth@=\dimen160
+\totwidth@=\dimen161
+\lineht@=\dimen162
+\@envbody=\toks29
+\multlinegap=\skip58
+\multlinetaggap=\skip59
+\mathdisplay@stack=\toks30
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(C:\Program Files\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+)
+(C:\Program Files\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/pdfescape\pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(C:\Program Files\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/gettitlestring\gettitlestrin
+g.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+)
+\c@section@level=\count334
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/stringenc\stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen163
+\Hy@linkcounter=\count335
+\Hy@pagecounter=\count336
+
+(C:\Program Files\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count337
+
+(C:\Program Files\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `unicode' set `true' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count338
+
+(C:\Program Files\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen164
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count339
+\Field@Width=\dimen165
+\Fld@charsize=\dimen166
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count340
+\c@Item=\count341
+\c@Hfootnote=\count342
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+(C:\Program Files\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count343
+\c@bookmark@seq@number=\count344
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.
+sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/uniquecounter\uniquecounter.
+sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip60
+)
+Package hyperref Info: Option `final' set `true' on input line 621.
+Package hyperref Info: Option `plainpages' set `false' on input line 621.
+Package hyperref Info: Option `pdftoolbar' set `true' on input line 621.
+Package hyperref Info: Option `pdfmenubar' set `true' on input line 621.
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 621.
+Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 621.
+
+Package hyperref Info: Option `breaklinks' set `true' on input line 621.
+Package hyperref Info: Option `linktocpage' set `true' on input line 621.
+Package hyperref Info: Option `colorlinks' set `true' on input line 621.
+ (C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(C:\Program Files\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count345
+\Gm@cntv=\count346
+\c@Gm@tempcnt=\count347
+\Gm@bindingoffset=\dimen167
+\Gm@wd@mp=\dimen168
+\Gm@odd@mp=\dimen169
+\Gm@even@mp=\dimen170
+\Gm@layoutwidth=\dimen171
+\Gm@layoutheight=\dimen172
+\Gm@layouthoffset=\dimen173
+\Gm@layoutvoffset=\dimen174
+\Gm@dimlist=\toks31
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/geometry\geometry.cfg))
+PhDThesisPSnPDF: The University identity guidelines recommend using left aligne
+d text. Please use `flushleft' in the documentclass option, if you wish to left
+ align your text
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip61
+\f@nch@offset@elh=\skip62
+\f@nch@offset@erh=\skip63
+\f@nch@offset@olh=\skip64
+\f@nch@offset@orh=\skip65
+\f@nch@offset@elf=\skip66
+\f@nch@offset@erf=\skip67
+\f@nch@offset@olf=\skip68
+\f@nch@offset@orf=\skip69
+\f@nch@height=\skip70
+\f@nch@footalignment=\skip71
+\f@nch@widthL=\skip72
+\f@nch@widthC=\skip73
+\f@nch@widthR=\skip74
+\@temptokenb=\toks32
+)
+
+Package fancyhdr Warning: \fancyhead's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 798.
+
+
+Package fancyhdr Warning: \fancyhead's `E' option without twoside option is use
+less.
+(fancyhdr)                Please consider using the `twoside' option on input l
+ine 798.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/nomencl\nomencl.sty
+Package: nomencl 2021/11/10 v5.6 Nomenclature package
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/koma-script\tocbasic.sty
+Package: tocbasic 2026/02/02 v3.49.2 KOMA-Script package (handling toc-files)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/koma-script\scrbase.sty
+Package: scrbase 2026/02/02 v3.49.2 KOMA-Script package (KOMA-Script-independen
+t basics and keyval usage)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/koma-script\scrlfile.sty
+Package: scrlfile 2026/02/02 v3.49.2 KOMA-Script package (file load hooks)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/koma-script\scrlfile-hook.sty
+Package: scrlfile-hook 2026/02/02 v3.49.2 KOMA-Script package (using LaTeX hook
+s)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/koma-script\scrlogo.sty
+Package: scrlogo 2026/02/02 v3.49.2 KOMA-Script package (logo)
+)))
+Applying: [2021/05/01] Usage of raw or classic option list on input line 254.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line
+ 370.
+)
+\scr@dte@tocline@numberwidth=\skip75
+\scr@dte@tocline@numbox=\box56
+)
+Package tocbasic Info: omitting babel extension for `nlo'
+(tocbasic)             because of missing \bbl@set@language on input line 187.
+Package tocbasic Info: omitting babel extension for `nls'
+(tocbasic)             because of missing \bbl@set@language on input line 188.
+\nomlabelwidth=\dimen175
+\nom@tempdim=\dimen176
+\nomitemsep=\skip76
+)
+\@nomenclaturefile=\write3
+\openout3 = `Thesis-masters-document.nlo'.
+
+Package nomencl Info: Writing nomenclature file Thesis-masters-document.nlo on 
+input line 1034.
+
+(C:\Program Files\MiKTeX\tex/latex/base\makeidx.sty
+Package: makeidx 2021/10/04 v1.0m Standard LaTeX package
+)
+\@indexfile=\write4
+\openout4 = `Thesis-masters-document.idx'.
+
+
+Writing index file Thesis-masters-document.idx
+) (Preamble/preamble.tex
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/datetime2\datetime2.sty
+Package: datetime2 2021/03/21 v1.5.7 (NLCT) date and time formats
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/tracklang\tracklang.sty
+Package: tracklang 2025/03/11 v1.6.6 (NLCT) Track Languages
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/generic/tracklang\tracklang.tex))
+Package tracklang Info: Tracking dialect `american' (language `english') on inp
+ut line 217.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/datetime2-english\datetime2-en
+-US.ldf
+File: datetime2-en-US.ldf 2019/10/21 v1.05 (NLCT)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/datetime2-english\datetime2-en
+glish-base.ldf
+File: datetime2-english-base.ldf 2019/10/21 v1.05 (NLCT)
+)))
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/sectsty\sectsty.sty
+Package: sectsty 2002/02/25 v2.0.2 Commands to change all sectional heading sty
+les
+
+
+LaTeX Warning: Command \underbar  has changed.
+               Check if current package is valid.
+
+
+LaTeX Warning: Command \underline  has changed.
+               Check if current package is valid.
+
+) (C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip77
+\enit@outerparindent=\dimen177
+\enit@toks=\toks33
+\enit@inbox=\box57
+\enit@count@id=\count348
+\enitdp@description=\count349
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/caption\caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/caption\caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen178
+\captionmargin=\dimen179
+\caption@leftmargin=\dimen180
+\caption@rightmargin=\dimen181
+\caption@width=\dimen182
+\caption@indent=\dimen183
+\caption@parindent=\dimen184
+\caption@hangindent=\dimen185
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count350
+\c@continuedfloat=\count351
+Package caption Info: hyperref package is loaded.
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count352
+\float@exts=\toks34
+\float@box=\box58
+\@float@everytoks=\toks35
+\@floatcapt=\box59
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/caption\subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count353
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count354
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 131.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen186
+\lightrulewidth=\dimen187
+\cmidrulewidth=\dimen188
+\belowrulesep=\dimen189
+\belowbottomsep=\dimen190
+\aboverulesep=\dimen191
+\abovetopsep=\dimen192
+\cmidrulesep=\dimen193
+\cmidrulekern=\dimen194
+\defaultaddspace=\dimen195
+\@cmidla=\count355
+\@cmidlb=\count356
+\@aboverulesep=\dimen196
+\@belowrulesep=\dimen197
+\@thisruleclass=\count357
+\@lastruleclass=\count358
+\@thisrulewidth=\dimen198
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/multirow\multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip78
+\multirow@cntb=\count359
+\multirow@dima=\skip79
+\bigstrutjot=\dimen199
+)
+(C:\Program Files\MiKTeX\tex/latex/tools\longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip80
+\LTright=\skip81
+\LTpre=\skip82
+\LTpost=\skip83
+\LTchunksize=\count360
+\LTcapwidth=\dimen256
+\LT@head=\box60
+\LT@firsthead=\box61
+\LT@foot=\box62
+\LT@lastfoot=\box63
+\LT@gbox=\box64
+\LT@cols=\count361
+\LT@rows=\count362
+\c@LT@tables=\count363
+\c@LT@chunks=\count364
+\LT@p@ftn=\toks36
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/amscls\amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks37
+\thm@bodyfont=\toks38
+\thm@headfont=\toks39
+\thm@notefont=\toks40
+\thm@headpunct=\toks41
+\thm@preskip=\skip84
+\thm@postskip=\skip85
+\thm@headsep=\skip86
+\dth@everypar=\toks42
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/threeparttable\threeparttable.
+sty
+Package: threeparttable 2003/06/13  v 3.0
+\@tempboxb=\box65
+)
+\c@theorem=\count365
+\c@remark=\count366
+\c@lemma=\count367
+\c@proposition=\count368
+ (C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/ulem\ulem.sty
+\UL@box=\box66
+\UL@hyphenbox=\box67
+\UL@skip=\skip87
+\UL@hook=\toks43
+\UL@height=\dimen257
+\UL@pe=\count369
+\UL@pixel=\dimen258
+\ULC@box=\box68
+Package: ulem 2019/11/18
+\ULdepth=\dimen259
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/pdfpages\pdfpages.sty
+Package: pdfpages 2025/07/23 v0.6g Insert pages of external PDF documents (AM)
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/eso-pic\eso-pic.sty
+Package: eso-pic 2025/12/10 v3.0d eso-pic (RN)
+\ESO@tempdima=\dimen260
+\ESO@tempdimb=\dimen261
+)
+\AM@pagewidth=\dimen262
+\AM@pageheight=\dimen263
+\AM@fboxrule=\dimen264
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/pdfpages\pppdftex.def
+File: pppdftex.def 2025/07/23 v0.6g Pdfpages driver for pdfTeX (AM)
+)
+\pdfpages@includegraphics@status=\count370
+\AM@pagebox=\box69
+\AM@global@opts=\toks44
+\AM@pagecnt=\count371
+\AM@toc@title=\toks45
+\AM@lof@heading=\toks46
+\c@AM@survey=\count372
+\AM@templatesizebox=\box70
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/siunitx\siunitx.sty
+Package: siunitx 2025-07-09 v3.4.14 A comprehensive (SI) units package
+\l__siunitx_number_uncert_offset_int=\count373
+\l__siunitx_number_exponent_fixed_int=\count374
+\l__siunitx_number_min_decimal_int=\count375
+\l__siunitx_number_min_integer_int=\count376
+\l__siunitx_number_round_precision_int=\count377
+\l__siunitx_number_lower_threshold_int=\count378
+\l__siunitx_number_upper_threshold_int=\count379
+\l__siunitx_number_group_first_int=\count380
+\l__siunitx_number_group_size_int=\count381
+\l__siunitx_number_group_minimum_int=\count382
+\l__siunitx_angle_tmp_dim=\dimen265
+\l__siunitx_angle_marker_box=\box71
+\l__siunitx_angle_unit_box=\box72
+\l__siunitx_compound_count_int=\count383
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/translations\translations.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
+ (CN)
+)
+\l__siunitx_table_tmp_box=\box73
+\l__siunitx_table_tmp_dim=\dimen266
+\l__siunitx_table_column_width_dim=\dimen267
+\l__siunitx_table_integer_box=\box74
+\l__siunitx_table_decimal_box=\box75
+\l__siunitx_table_uncert_box=\box76
+\l__siunitx_table_before_box=\box77
+\l__siunitx_table_after_box=\box78
+\l__siunitx_table_before_dim=\dimen268
+\l__siunitx_table_carry_dim=\dimen269
+\l__siunitx_unit_tmp_int=\count384
+\l__siunitx_unit_position_int=\count385
+\l__siunitx_unit_total_int=\count386
+(C:\Program Files\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen270
+\ar@mcellbox=\box79
+\extrarowheight=\dimen271
+\NC@list=\toks47
+\extratabsurround=\skip88
+\backup@length=\skip89
+\ar@cellbox=\box80
+))
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/tocloft\tocloft.sty
+Package: tocloft 2017/08/31 v2.3i parameterised ToC, etc., typesetting
+Package tocloft Info: The document has chapter divisions on input line 51.
+\cftparskip=\skip90
+\cftbeforetoctitleskip=\skip91
+\cftaftertoctitleskip=\skip92
+\cftbeforepartskip=\skip93
+\cftpartnumwidth=\skip94
+\cftpartindent=\skip95
+\cftbeforechapskip=\skip96
+\cftchapindent=\skip97
+\cftchapnumwidth=\skip98
+\cftbeforesecskip=\skip99
+\cftsecindent=\skip100
+\cftsecnumwidth=\skip101
+\cftbeforesubsecskip=\skip102
+\cftsubsecindent=\skip103
+\cftsubsecnumwidth=\skip104
+\cftbeforesubsubsecskip=\skip105
+\cftsubsubsecindent=\skip106
+\cftsubsubsecnumwidth=\skip107
+\cftbeforeparaskip=\skip108
+\cftparaindent=\skip109
+\cftparanumwidth=\skip110
+\cftbeforesubparaskip=\skip111
+\cftsubparaindent=\skip112
+\cftsubparanumwidth=\skip113
+\cftbeforeloftitleskip=\skip114
+\cftafterloftitleskip=\skip115
+\cftbeforefigskip=\skip116
+\cftfigindent=\skip117
+\cftfignumwidth=\skip118
+\c@lofdepth=\count387
+\c@lotdepth=\count388
+\cftbeforelottitleskip=\skip119
+\cftafterlottitleskip=\skip120
+\cftbeforetabskip=\skip121
+\cfttabindent=\skip122
+\cfttabnumwidth=\skip123
+)
+(C:\Program Files\MiKTeX\tex/latex/ragged2e\ragged2e.sty
+Package: ragged2e 2023/06/22 v3.6 ragged2e Package
+\CenteringLeftskip=\skip124
+\RaggedLeftLeftskip=\skip125
+\RaggedRightLeftskip=\skip126
+\CenteringRightskip=\skip127
+\RaggedLeftRightskip=\skip128
+\RaggedRightRightskip=\skip129
+\CenteringParfillskip=\skip130
+\RaggedLeftParfillskip=\skip131
+\RaggedRightParfillskip=\skip132
+\JustifyingParfillskip=\skip133
+\CenteringParindent=\skip134
+\RaggedLeftParindent=\skip135
+\RaggedRightParindent=\skip136
+\JustifyingParindent=\skip137
+)
+\chapheadtopskip=\skip138
+\chapheadsep=\skip139
+\chapheadbelowskip=\skip140
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/footmisc\footmisc.sty
+Package: footmisc 2025/05/09 v7.0b a miscellany of footnote facilities
+\FN@temptoken=\toks48
+\footnotemargin=\dimen272
+Package footmisc Info: Declaring symbol style bringhurst on input line 549.
+Package footmisc Info: Declaring symbol style chicago on input line 557.
+Package footmisc Info: Declaring symbol style wiley on input line 566.
+Package footmisc Info: Declaring symbol style lamport-robust on input line 577.
+
+Package footmisc Info: Declaring symbol style lamport* on input line 597.
+Package footmisc Info: Declaring symbol style lamport*-robust on input line 618
+.
+))
+(thesis-info.tex
+
+Package datetime2 Warning: Region `english-base' has ignored 
+(datetime2)                the following settings:
+(datetime2)                showdayofmonth=true
+ on input line 100.
+
+)
+Package translations Info: No language package found. I am going to use `englis
+h' as default language. on input line 121.
+ (C:\Program Files\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count389
+)
+(Thesis-masters-document.aux (Declaration/DECLARATION.aux)
+(Abstract/ABSTRACT.aux) (Abreviation/List.aux)
+(Acknowledgement/ACKNOWLEDGEMENTS.aux) (Dedication/DEDICATION.aux)
+(Chapter1/chapter1.aux) (Chapter2/chapter2.aux
+
+LaTeX Warning: Label `Chap2' multiply defined.
+
+) (Chapter3/chapter3.aux) (Chapter4/chapter4.aux) (Chapter5/chapter5.aux)
+(Chapter6/chapter6.aux) (Chapter7/chapter7.aux) (Appendix1/appendix1.aux)
+(Appendix2/appendix2.aux) (Appendix3/appendix3.aux) (Appendix4/appendix4.aux))
+\openout1 = `Thesis-masters-document.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 121.
+LaTeX Font Info:    ... okay on input line 121.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 121.
+LaTeX Font Info:    ... okay on input line 121.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 121.
+LaTeX Font Info:    ... okay on input line 121.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 121.
+LaTeX Font Info:    ... okay on input line 121.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 121.
+LaTeX Font Info:    ... okay on input line 121.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 121.
+LaTeX Font Info:    ... okay on input line 121.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 121.
+LaTeX Font Info:    ... okay on input line 121.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 121.
+LaTeX Font Info:    ... okay on input line 121.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 121.
+LaTeX Font Info:    ... okay on input line 121.
+
+(C:\Program Files\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count390
+\scratchdimen=\dimen273
+\scratchbox=\box81
+\nofMPsegments=\count391
+\nofMParguments=\count392
+\everyMPshowfont=\toks49
+\MPscratchCnt=\count393
+\MPscratchDim=\dimen274
+\MPnumerator=\count394
+\makeMPintoPDFobject=\count395
+\everyMPtoPDFconversion=\toks50
+) (C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/fmtcount\fc-english.def
+File: fc-english.def 2016/01/12
+)
+LaTeX Info: Redefining \microtypecontext on input line 121.
+Package microtype Info: Applying patch `item' on input line 121.
+Package microtype Info: Applying patch `toc' on input line 121.
+Package microtype Info: Applying patch `eqnum' on input line 121.
+Package microtype Info: Applying patch `footnote' on input line 121.
+Package microtype Info: Applying patch `verbatim' on input line 121.
+LaTeX Info: Redefining \microtypesetup on input line 121.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/microtype\mt-ptm.cfg
+File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
+)
+Package hyperref Info: Link coloring ON on input line 121.
+
+(Thesis-masters-document.out) (Thesis-masters-document.out)
+\@outlinefile=\write5
+\openout5 = `Thesis-masters-document.out'.
+
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* hratio: 1:1
+* vratio: 1:1
+* bindingoffset: 14.22636pt
+* modes: 
+* h-part:(L,W,R)=(72.91019pt, 437.46112pt, 72.9102pt)
+* v-part:(T,H,B)=(105.63086pt, 633.78513pt, 105.63086pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=437.46112pt
+* \textheight=633.78513pt
+* \oddsidemargin=14.86656pt
+* \evensidemargin=0.6402pt
+* \topmargin=1.48708pt
+* \headheight=14.5pt
+* \headsep=19.8738pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=38.0pt
+* \marginparsep=7.0pt
+* \columnsep=10.0pt
+* \skip\footins=14.8pt plus 6.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: longtable package is loaded.
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/caption\ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: threeparttable package is loaded.
+Package caption Info: End \AtBeginDocument code.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/pdflscape\pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/pdflscape\pdflscape-nometadata
+.sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PD
+F (HO)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+))
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/translations/dicts\translation
+s-basic-dictionary-english.trsl
+File: translations-basic-dictionary-english.trsl (english translation file `tra
+nslations-basic-dictionary')
+)
+Package translations Info: loading dictionary `translations-basic-dictionary' f
+or `english'. on input line 121.
+\PHD@Title=\box82
+LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line
+ 125.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/psnfss\ot1ztmcm.fd
+File: ot1ztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ztmcm.
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `ztmcm' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line
+ 125.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/psnfss\omlztmcm.fd
+File: omlztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ztmcm.
+)
+LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line
+ 125.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/psnfss\omsztmcm.fd
+File: omsztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/ztmcm.
+)
+LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line
+ 125.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/psnfss\omxztmcm.fd
+File: omxztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/ztmcm.
+)
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 1
+25.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/psnfss\ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 125.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 125.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 125.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/microtype\mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/microtype\mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+\PHD@crest=\box83
+\PHD@collegecrest=\box84
+\PHD@author=\box85
+\PHD@supervisor=\box86
+\PHD@advisor=\box87
+\PHD@dept=\box88
+\PHD@submission=\box89
+\PHD@collegedate=\box90
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 125.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 125.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 125.
+
+
+Package hyperref Warning: Ignoring empty anchor on input line 125.
+
+\PHD@titlepagespacing=\skip141
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[1
+
+
+{C:/Users/walte/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Program Fi
+les/MiKTeX/fonts/enc/dvips/base/8r.enc}]
+\openout2 = `Declaration/DECLARATION.aux'.
+
+ (Declaration/DECLARATION.tex
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 7
+.
+
+(C:\Users\walte\AppData\Roaming\MiKTeX\tex/latex/psnfss\ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+<Figs/walter sign.png, id=358, 219.82124pt x 147.55125pt>
+File: Figs/walter sign.png Graphic file (type png)
+<use Figs/walter sign.png>
+Package pdftex.def Info: Figs/walter sign.png  used on input line 12.
+(pdftex.def)             Requested size: 108.1192pt x 22.76213pt.
+
+
+Package datetime2 Warning: Region `english-base' has ignored 
+(datetime2)                the following settings:
+(datetime2)                showdayofmonth=true
+ on input line 13.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[2
+
+
+ <./Figs/walter sign.png>])
+\openout2 = `Abstract/ABSTRACT.aux'.
+
+ (Abstract/ABSTRACT.tex)
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[3
+
+
+
+
+
+
+] (Thesis-masters-document.toc
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[4
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[5]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[6])
+\tf@toc=\write6
+\openout6 = `Thesis-masters-document.toc'.
+
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[7]
+\openout2 = `Abreviation/List.aux'.
+
+ (Abreviation/List.tex
+Underfull \hbox (badness 5939) in paragraph at lines 7--7
+[]|\T1/ptm/m/n/12 (+20) Auto re-gres-sive in-te-grated
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 8--8
+[]|\T1/ptm/m/n/12 (+20) COVID-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 9--9
+[]|\T1/ptm/m/n/12 (+20) CRISP-
+ []
+
+)
+Overfull \hbox (9.27742pt too wide) in paragraph at lines 5--164
+[] 
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[8
+
+
+
+
+
+] (Thesis-masters-document.nls)
+\openout2 = `Acknowledgement/ACKNOWLEDGEMENTS.aux'.
+
+ (Acknowledgement/ACKNOWLEDGEMENTS.tex)
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[9
+
+
+
+
+
+
+]
+\openout2 = `Dedication/DEDICATION.aux'.
+
+ (Dedication/DEDICATION.tex)
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[10
+
+
+
+
+]
+\openout2 = `Chapter1/chapter1.aux'.
+
+ (Chapter1/chapter1.tex
+Chapter 1.
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[1
+
+
+
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[2]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[3]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[4])
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[5]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[6]
+\openout2 = `Chapter2/chapter2.aux'.
+
+ (Chapter2/chapter2.tex
+Chapter 2.
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[7
+
+
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[8]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[9]
+
+Package natbib Warning: Citation `Alhawsawi.2024' on page 10 undefined on input
+ line 38.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[10]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[11]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[12]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[13]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[14]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[15]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[16]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[17]
+<Chapter2/Figs/conceptual_framework.png, id=792, 1541.76pt x 1027.84pt>
+File: Chapter2/Figs/conceptual_framework.png Graphic file (type png)
+<use Chapter2/Figs/conceptual_framework.png>
+Package pdftex.def Info: Chapter2/Figs/conceptual_framework.png  used on input 
+line 81.
+(pdftex.def)             Requested size: 393.71233pt x 262.4643pt.
+)
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[18 <./Chapter2/Figs/conceptual_framework.png (PNG copy)>]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[19]
+\openout2 = `Chapter3/chapter3.aux'.
+
+ (Chapter3/chapter3.tex
+Chapter 3.
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[20
+
+
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[21]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[22]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[23]
+ignored error: Infinite glue shrinkage found in box being split
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[24]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[25]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[26]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[27]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[28]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[29]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[30]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[31]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[32]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[33]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[34])
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[35]
+\openout2 = `Chapter4/chapter4.aux'.
+
+ (Chapter4/chapter4.tex
+Chapter 4.
+<Chapter4/Figs/system_architecture.png, id=957, 1541.76pt x 1027.84pt>
+File: Chapter4/Figs/system_architecture.png Graphic file (type png)
+<use Chapter4/Figs/system_architecture.png>
+Package pdftex.def Info: Chapter4/Figs/system_architecture.png  used on input l
+ine 42.
+(pdftex.def)             Requested size: 415.58672pt x 277.05pt.
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[36
+
+
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[37 <./Chapter4/Figs/system_architecture.png (PNG copy)>]
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 78.
+<Chapter4/Figs/overview_page.png, id=973, 955.06813pt x 471.7625pt>
+File: Chapter4/Figs/overview_page.png Graphic file (type png)
+<use Chapter4/Figs/overview_page.png>
+Package pdftex.def Info: Chapter4/Figs/overview_page.png  used on input line 96
+.
+(pdftex.def)             Requested size: 415.58672pt x 205.27982pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[38]
+
+! LaTeX Error: There's no line here to end.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.104 
+      
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+<Chapter4/Figs/forecast_page.png, id=980, 367.87437pt x 343.2825pt>
+File: Chapter4/Figs/forecast_page.png Graphic file (type png)
+<use Chapter4/Figs/forecast_page.png>
+Package pdftex.def Info: Chapter4/Figs/forecast_page.png  used on input line 12
+6.
+(pdftex.def)             Requested size: 415.58672pt x 387.8366pt.
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[39 <./Chapter4/Figs/overview_page.png>]
+
+! LaTeX Error: There's no line here to end.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.135 
+      
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+<Chapter4/Figs/evaluate_page.png, id=989, 952.05687pt x 437.13312pt>
+File: Chapter4/Figs/evaluate_page.png Graphic file (type png)
+<use Chapter4/Figs/evaluate_page.png>
+Package pdftex.def Info: Chapter4/Figs/evaluate_page.png  used on input line 15
+4.
+(pdftex.def)             Requested size: 415.58672pt x 190.81837pt.
+
+! LaTeX Error: There's no line here to end.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.160 \subsection
+                 {Input handling and feedback}
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[40 <./Chapter4/Figs/forecast_page.png>]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[41 <./Chapter4/Figs/evaluate_page.png>]
+<Chapter4/Figs/Timestamp_correction.png, id=1002, 295.60437pt x 378.41376pt>
+File: Chapter4/Figs/Timestamp_correction.png Graphic file (type png)
+<use Chapter4/Figs/Timestamp_correction.png>
+Package pdftex.def Info: Chapter4/Figs/Timestamp_correction.png  used on input 
+line 201.
+(pdftex.def)             Requested size: 371.84462pt x 476.02434pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[42]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[43 <./Chapter4/Figs/Timestamp_correction.png>]
+<Chapter4/Figs/imputation_constraints.png, id=1014, 286.57062pt x 350.81062pt>
+File: Chapter4/Figs/imputation_constraints.png Graphic file (type png)
+<use Chapter4/Figs/imputation_constraints.png>
+Package pdftex.def Info: Chapter4/Figs/imputation_constraints.png  used on inpu
+t line 227.
+(pdftex.def)             Requested size: 371.84462pt x 455.20798pt.
+
+Underfull \hbox (badness 3492) in paragraph at lines 231--231
+[]\T1/ptm/m/n/12 (+20) Figure 4.6: |\T1/cmtt/m/n/12 impute_and_clean() \T1/ptm/
+m/n/12 (+20) func-tion in \T1/cmtt/m/n/12 pipeline.py\T1/ptm/m/n/12 (+20) , im-
+ple-ment-ing for-
+ []
+
+
+Overfull \hbox (49.70071pt too wide) in paragraph at lines 237--244
+\T1/ptm/m/n/12 (-20) mod-ule im-port time, the ap-pli-ca-tion loaded the pre-tr
+ained LSTM model (\T1/cmtt/m/n/12 lstm_arima_strategy1.h5\T1/ptm/m/n/12 (-20) )
+
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[44 <./Chapter4/Figs/imputation_constraints.png>]
+<Chapter4/Figs/api_forecasting_back_end.png, id=1022, 388.45125pt x 428.09938pt
+>
+File: Chapter4/Figs/api_forecasting_back_end.png Graphic file (type png)
+<use Chapter4/Figs/api_forecasting_back_end.png>
+Package pdftex.def Info: Chapter4/Figs/api_forecasting_back_end.png  used on in
+put line 264.
+(pdftex.def)             Requested size: 371.84462pt x 409.80798pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[45]
+Overfull \hbox (8.49815pt too wide) in paragraph at lines 273--283
+\T1/ptm/m/n/12 (-20) parse the up-loaded con-tent into a dataframe, and passed 
+it through the \T1/cmtt/m/n/12 clean_uploaded_raw()
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[46 <./Chapter4/Figs/api_forecasting_back_end.png>]
+<Chapter4/Figs/evaluation_backend.png, id=1035, 308.65312pt x 394.97563pt>
+File: Chapter4/Figs/evaluation_backend.png Graphic file (type png)
+<use Chapter4/Figs/evaluation_backend.png>
+Package pdftex.def Info: Chapter4/Figs/evaluation_backend.png  used on input li
+ne 291.
+(pdftex.def)             Requested size: 371.84462pt x 475.87888pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[47 <./Chapter4/Figs/evaluation_backend.png>])
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[48]
+\openout2 = `Chapter5/chapter5.aux'.
+
+ (Chapter5/chapter5.tex
+Chapter 5.
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[49
+
+
+
+
+]
+<Chapter5/Figs/overview_page_thesis.png, id=1053, 955.06813pt x 471.7625pt>
+File: Chapter5/Figs/overview_page_thesis.png Graphic file (type png)
+<use Chapter5/Figs/overview_page_thesis.png>
+Package pdftex.def Info: Chapter5/Figs/overview_page_thesis.png  used on input 
+line 46.
+(pdftex.def)             Requested size: 415.58672pt x 205.27982pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[50 <./Chapter5/Figs/overview_page_thesis.png>]
+<Chapter5/Figs/forecast_1.png, id=1062, 951.555pt x 441.14813pt>
+File: Chapter5/Figs/forecast_1.png Graphic file (type png)
+<use Chapter5/Figs/forecast_1.png>
+Package pdftex.def Info: Chapter5/Figs/forecast_1.png  used on input line 74.
+(pdftex.def)             Requested size: 415.58672pt x 192.67198pt.
+<Chapter5/Figs/forecast2.png, id=1064, 947.03813pt x 441.65pt>
+File: Chapter5/Figs/forecast2.png Graphic file (type png)
+<use Chapter5/Figs/forecast2.png>
+Package pdftex.def Info: Chapter5/Figs/forecast2.png  used on input line 91.
+(pdftex.def)             Requested size: 415.58672pt x 193.8077pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[51 <./Chapter5/Figs/forecast_1.png>]
+<Chapter5/Figs/evaluation_page.png, id=1074, 952.05687pt x 437.13312pt>
+File: Chapter5/Figs/evaluation_page.png Graphic file (type png)
+<use Chapter5/Figs/evaluation_page.png>
+Package pdftex.def Info: Chapter5/Figs/evaluation_page.png  used on input line 
+108.
+(pdftex.def)             Requested size: 415.58672pt x 190.81837pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[52 <./Chapter5/Figs/forecast2.png> <./Chapter5/Figs/evaluation_page.png>]
+<Chapter5/Figs/forecast_json.png, id=1085, 1420.55719pt x 663.22781pt>
+File: Chapter5/Figs/forecast_json.png Graphic file (type png)
+<use Chapter5/Figs/forecast_json.png>
+Package pdftex.def Info: Chapter5/Figs/forecast_json.png  used on input line 12
+7.
+(pdftex.def)             Requested size: 371.84462pt x 173.59897pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[53 <./Chapter5/Figs/forecast_json.png>]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[54]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[55])
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[56]
+\openout2 = `Chapter6/chapter6.aux'.
+
+ (Chapter6/chapter6.tex
+Chapter 6.
+<Chapter6/Figs/eda_full_series.png, id=1108, 1146.684pt x 424.4658pt>
+File: Chapter6/Figs/eda_full_series.png Graphic file (type png)
+<use Chapter6/Figs/eda_full_series.png>
+Package pdftex.def Info: Chapter6/Figs/eda_full_series.png  used on input line 
+48.
+(pdftex.def)             Requested size: 415.58672pt x 153.83737pt.
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[57
+
+
+
+
+]
+<Chapter6/Figs/eda_seasonality_profiles.png, id=1116, 1003.5894pt x 356.532pt>
+File: Chapter6/Figs/eda_seasonality_profiles.png Graphic file (type png)
+<use Chapter6/Figs/eda_seasonality_profiles.png>
+Package pdftex.def Info: Chapter6/Figs/eda_seasonality_profiles.png  used on in
+put line 76.
+(pdftex.def)             Requested size: 415.58672pt x 147.64247pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[58 <./Chapter6/Figs/eda_full_series.png>]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[59 <./Chapter6/Figs/eda_seasonality_profiles.png>]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[60]
+<Chapter6/Figs/phase1_baseline_results.png, id=1137, 1148.1294pt x 710.655pt>
+File: Chapter6/Figs/phase1_baseline_results.png Graphic file (type png)
+<use Chapter6/Figs/phase1_baseline_results.png>
+Package pdftex.def Info: Chapter6/Figs/phase1_baseline_results.png  used on inp
+ut line 179.
+(pdftex.def)             Requested size: 415.58672pt x 257.23444pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[61]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[62 <./Chapter6/Figs/phase1_baseline_results.png>]
+<Chapter6/Figs/phase2_mitigation_strategies.png, id=1150, 1145.7204pt x 852.304
+2pt>
+File: Chapter6/Figs/phase2_mitigation_strategies.png Graphic file (type png)
+<use Chapter6/Figs/phase2_mitigation_strategies.png>
+Package pdftex.def Info: Chapter6/Figs/phase2_mitigation_strategies.png  used o
+n input line 245.
+(pdftex.def)             Requested size: 415.58672pt x 309.1572pt.
+
+Overfull \hbox (15.16348pt too wide) in paragraph at lines 265--287
+ [][] 
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[63]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[64 <./Chapter6/Figs/phase2_mitigation_strategies.png>]
+<Chapter6/Figs/phase2_performance_bars.png, id=1165, 1148.1294pt x 427.8384pt>
+File: Chapter6/Figs/phase2_performance_bars.png Graphic file (type png)
+<use Chapter6/Figs/phase2_performance_bars.png>
+Package pdftex.def Info: Chapter6/Figs/phase2_performance_bars.png  used on inp
+ut line 301.
+(pdftex.def)             Requested size: 415.58672pt x 154.86385pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[65]
+<Chapter6/Figs/phase2_forecast_plots.png, id=1173, 1148.6112pt x 1135.6026pt>
+File: Chapter6/Figs/phase2_forecast_plots.png Graphic file (type png)
+<use Chapter6/Figs/phase2_forecast_plots.png>
+Package pdftex.def Info: Chapter6/Figs/phase2_forecast_plots.png  used on input
+ line 318.
+(pdftex.def)             Requested size: 415.58672pt x 410.87865pt.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[66 <./Chapter6/Figs/phase2_performance_bars.png>]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[67 <./Chapter6/Figs/phase2_forecast_plots.png>]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[68])
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[69]
+\openout2 = `Chapter7/chapter7.aux'.
+
+ (Chapter7/chapter7.tex
+Chapter 7.
+
+Package natbib Warning: Citation `Javed.2021' on page 70 undefined on input lin
+e 33.
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[70
+
+
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[71]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[72]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[73]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[74])
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[75]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[76] (Thesis-masters-document.bbl
+
+! LaTeX Error: Invalid UTF-8 byte sequence (Å.).
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.47 Escot, L., Sandubete, J.~E., and Pietrych, Å.
+                                                   (2023).
+The document does not appear to be in UTF-8 encoding.
+Try adding \UseRawInputEncoding as the first line of the file
+or specify an encoding such as \usepackage [latin1]{inputenc}
+in the document preamble.
+Alternatively, save the file in UTF-8 using your editor or another tool
+
+! Misplaced alignment tab character &.
+l.64 \newblock {\em Computers &
+                                Industrial Engineering}, 161:107598.
+I can't figure out why you would want to use a tab mark
+here. If you just want an ampersand, the remedy is
+simple: Just type `I\&' now. But if some right brace
+up above has ended a previous alignment prematurely,
+you're probably due for more error messages, and you
+might try typing `S' now just to see what is salvageable.
+
+
+Overfull \hbox (131.84558pt too wide) in paragraph at lines 79--85
+\T1/ptm/m/n/12 (-20) global-[]electricity-[]demand-[]is-[]growing-[]faster-[]th
+an-[]renewables-[]driving-[]strong-[]increase-[]in-[]generation-[]from-[]fossil
+-[]fuels$[][].
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[77
+
+
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[78])
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[79]
+\openout2 = `Appendix1/appendix1.aux'.
+
+ (Appendix1/appendix1.tex
+Appendix A.
+<Appendix1/Figs/ethical_approval.png, id=1271, 281.55188pt x 361.85187pt>
+File: Appendix1/Figs/ethical_approval.png Graphic file (type png)
+<use Appendix1/Figs/ethical_approval.png>
+Package pdftex.def Info: Appendix1/Figs/ethical_approval.png  used on input lin
+e 6.
+(pdftex.def)             Requested size: 365.82945pt x 487.5pt.
+)
+
+Package fancyhdr Warning: \headheight is too small (-56.9055pt): 
+(fancyhdr)                Make it at least 0.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{0.0pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-56.9055pt}.
+
+
+Overfull \vbox (56.9055pt too high) has occurred while \output is active []
+
+
+[80
+
+
+ <./Appendix1/Figs/ethical_approval.png>]
+\openout2 = `Appendix2/appendix2.aux'.
+
+
+No file Appendix2/appendix2.tex.
+\openout2 = `Appendix3/appendix3.aux'.
+
+No file Appendix3/appendix3.tex.
+\openout2 = `Appendix4/appendix4.aux'.
+
+No file Appendix4/appendix4.tex.
+
+Package natbib Warning: There were undefined citations.
+
+
+Package caption Warning: Unused \captionsetup[sub] on input line 295.
+See the caption package documentation for explanation.
+
+(Thesis-masters-document.aux (Declaration/DECLARATION.aux)
+(Abstract/ABSTRACT.aux) (Abreviation/List.aux)
+(Acknowledgement/ACKNOWLEDGEMENTS.aux) (Dedication/DEDICATION.aux)
+(Chapter1/chapter1.aux) (Chapter2/chapter2.aux) (Chapter3/chapter3.aux)
+(Chapter4/chapter4.aux) (Chapter5/chapter5.aux) (Chapter6/chapter6.aux)
+(Chapter7/chapter7.aux) (Appendix1/appendix1.aux) (Appendix2/appendix2.aux)
+(Appendix3/appendix3.aux) (Appendix4/appendix4.aux))
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+
+
+LaTeX Warning: There were multiply-defined labels.
+
+Package rerunfilecheck Info: File `Thesis-masters-document.out' has not changed
+.
+(rerunfilecheck)             Checksum: 90DAA5F9FA85A0CF2CDC32C6F3F02932;18798.
+ ) 
+Here is how much of TeX's memory you used:
+ 27645 strings out of 467871
+ 546550 string characters out of 5428443
+ 1004957 words of memory out of 5000000
+ 55389 multiletter control sequences out of 15000+600000
+ 700883 words of font info for 316 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 125i,12n,121p,1493b,1276s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\walte\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt
+1200.pk><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/
+Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Program File
+s/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Program Files/MiKTeX/font
+s/type1/public/amsfonts/cm/cmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/publ
+ic/rsfs/rsfs10.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:
+/Program Files/MiKTeX/fonts/type1/urw/symbol/usyr.pfb><C:/Program Files/MiKTeX/
+fonts/type1/urw/times/utmb8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times
+/utmr8a.pfb><C:/Program Files/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Thesis-masters-document.pdf (90 pages, 7592391 bytes).
+PDF statistics:
+ 1439 PDF objects out of 1440 (max. 8388607)
+ 275 named destinations out of 1000 (max. 500000)
+ 78125 words of extra memory for PDF output out of 89155 (max. 10000000)
+

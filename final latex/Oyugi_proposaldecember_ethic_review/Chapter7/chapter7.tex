@@ -1,0 +1,219 @@
+%!TEX root = ../thesis.tex
+%*******************************************************************************
+%****************************** Seventh Chapter ********************************
+%*******************************************************************************
+\chapter{Discussions, Conclusions and Recommendations}\label{Chap7}
+
+\ifpdf
+    \graphicspath{{Chapter7/Figs/Raster/}{Chapter7/Figs/PDF/}{Chapter7/Figs/}}
+\else
+    \graphicspath{{Chapter7/Figs/Vector/}{Chapter7/Figs/}}
+\fi
+
+%─────────────────────────────────────────────────────────────────────────────
+\section{Discussion}
+%─────────────────────────────────────────────────────────────────────────────
+
+This chapter discusses the empirical findings of the comparative forecasting 
+framework, placing them in the context of the broader energy forecasting literature 
+reviewed in Chapter~2. The discussion centres on how well hybrid machine learning 
+models complement traditional statistical approaches, the reasoning behind the chosen 
+anomaly mitigation strategies, and why LSTM-ARIMA consistently outperformed both 
+ARIMAX and SVM-ARIMA. The practical implications of these findings are also 
+examined, particularly in terms of improving forecast accuracy under structural 
+disruption and guiding model and data treatment selection for institutional energy 
+management.
+
+The exploratory data analysis showed that electricity consumption at Strathmore 
+University was strongly shaped by occupancy, with a characteristic bimodal diurnal 
+pattern and a clear weekday-weekend difference. These patterns echo the findings of 
+\citet{Azizi2020} and \citet{Hong2011} in educational building studies, and reinforce 
+the view that university energy systems function as complex microgrids that demand 
+forecasting methods capable of handling multiple overlapping seasonalities 
+\citep{Javed.2021}. This directly motivated the choice to model seasonality using 
+Fourier terms with daily ($K = 3$) and weekly ($K = 5$) harmonic pairs as exogenous 
+regressors in ARIMAX, rather than attempting SARIMA seasonal orders at $m = 168$, 
+which would have been computationally infeasible on a dataset of this size. This 
+approach aligns with the recommendation of \citet{Hyndman2021} for modelling 
+complex multiple seasonality in large time series.
+
+The structural break detection results provided strong empirical grounds for the 
+experimental design. The Chow test returned $F = 286.75$ ($p < 0.001$) and the 
+CUSUM test statistic was $5.77$ ($p < 0.001$), both consistent with the broader 
+literature documenting pandemic-induced breaks in institutional energy time series 
+\citep{TODESCHI2022103896,Siksnelyte2021}. These results confirm that the COVID-19 
+pandemic produced a shift large enough to undermine the stationarity assumptions 
+of pre-trained models, a finding that aligns with the 150--300\% forecast error 
+increases documented by \citet{WAHEED2024101426} across different model types 
+and settings.
+
+The Phase~1 results showed that LSTM-ARIMA outperformed ARIMAX by 23.6\% in 
+RMSE under normal operating conditions. This is consistent with the systematic 
+reviews of \citet{roman-port2021}, who found that machine learning models typically 
+improve on traditional statistical baselines by 15--30\% in energy forecasting 
+scenarios involving nonlinear consumption patterns. The LSTM's ability to capture 
+long-range nonlinear dependencies in sequential data, without the vanishing gradient 
+problems common in standard neural networks, underpins this advantage 
+\citep{sennesetlstmarima2021}. Notably, LSTM-ARIMA also held its lead over ARIMAX 
+during the disrupted conditions of Test~B, suggesting that the LSTM residual 
+component offered some resilience to distributional shift that neither the purely 
+linear ARIMAX nor the kernel-based SVM-ARIMA could match. This is a meaningful 
+contribution to the literature, since most existing hybrid model studies are evaluated 
+only under stable conditions and rarely examine model behaviour during structural 
+breaks \citep{SVOBODA2024111099}.
+
+SVM-ARIMA performed weakest under both normal and disrupted conditions, which 
+deserves some explanation. While \citet{amirkhalilisvmarima} reported MAPE 
+improvements of 18--25\% for SVM hybrid approaches in previous work, this study 
+found SVM-ARIMA performing below even the traditional ARIMAX baseline under 
+normal conditions. The most likely explanation is the subsampling constraint 
+introduced by the $\mathcal{O}(n^2)$ training complexity of SVR, which restricted 
+the model to 5,000 observations from a training set of over 32,000. This may have 
+prevented the SVR from adequately learning the full range of daily and weekly 
+patterns in the campus data, pointing to a practical limitation of SVM-based hybrid 
+approaches for large-scale institutional time series that has received little attention 
+in the existing literature.
+
+The Phase~2 results revealed that Strategy~1 (Exclusion) was the only mitigation 
+approach that produced statistically significant improvements across all three model 
+types, a finding that is both practically relevant and somewhat unexpected. One would 
+reasonably expect that strategies retaining a longer training history, namely 
+Strategies~2 and~3, would give LSTM-ARIMA an advantage given its capacity to 
+exploit larger datasets. However, the DM Set~B tests showed that for LSTM-ARIMA, 
+both synthetic replacement and LSTM imputation produced marginal performance 
+degradation compared to no mitigation at all. This suggests that while these 
+strategies successfully removed the anomalous COVID signal, the counterfactual data 
+they introduced created alternative distributional distortions that the LSTM residual 
+component was sensitive to. This finding is in line with the caution raised by 
+\citet{Escot2023} regarding the risk of systematic bias when model-based imputation 
+is applied over extended anomalous periods, and supports the conclusion that simpler 
+data treatments are preferable when the underlying model is already performing well.
+
+The finding that mitigation strategies affected traditional and hybrid models 
+differently is a novel contribution that extends the work of \citet{SVOBODA2024111099}, 
+who studied multi-step forecasting under change points but did not compare mitigation 
+effectiveness across model types. The results suggest that linear models such as ARIMAX, 
+which rely more heavily on parameter stability, are more sensitive to training data 
+contamination and therefore respond more readily to data cleaning interventions. 
+Hybrid models with flexible nonlinear components, on the other hand, are more 
+inherently robust but also more susceptible to the specific properties of any imputed 
+data introduced into training. For practitioners, this distinction carries a clear 
+message: where computational resources favour a simpler ARIMAX model, any of the 
+three mitigation strategies will deliver meaningful gains; where an LSTM-ARIMA 
+hybrid is the preferred choice, Strategy~1 (Exclusion) is the recommended approach.
+
+%─────────────────────────────────────────────────────────────────────────────
+\section{Conclusion}
+%─────────────────────────────────────────────────────────────────────────────
+
+In this research, a systematic comparative analysis of traditional and hybrid
+forecasting models for university electricity consumption was successfully conducted,
+with particular focus on model behaviour under COVID-19-induced structural breaks
+and the differential effectiveness of anomaly mitigation strategies. The study used
+approximately 47,000 valid hourly observations of active power consumption from
+Strathmore University's campus smart meter system spanning April~2016 to
+October~2021, covering both pre-pandemic normal operations and the COVID-19
+disruption and recovery periods.
+
+
+The Smart Meter Energy Dashboard, implemented in Django, successfully operationalised
+this best-performing configuration for institutional use.This study produced four key achievements.
+First, a comprehensive comparative framework was established that evaluated ARIMAX against LSTM-ARIMA and SVM-ARIMA
+under identical experimental conditions, producing the first controlled three-model
+comparison under COVID-19 structural break conditions for a Sub-Saharan African
+university campus. Second, three anomaly mitigation strategies were implemented and
+evaluated on a common holdout, providing the first systematic comparison of
+exclusion, synthetic replacement, and model-based imputation in institutional
+electricity forecasting. Third, all pairwise performance comparisons were subjected
+to Diebold-Mariano statistical testing with Harvey-Leybourne-Newbold correction,
+ensuring that reported performance differences were statistically defensible.
+Fourth, the best-performing model was operationalised in a deployed Django web
+application, delivering practical value to Strathmore University's energy management
+team beyond the academic contribution.
+
+%─────────────────────────────────────────────────────────────────────────────
+\section{Recommendations}
+%─────────────────────────────────────────────────────────────────────────────
+
+\subsection{Recommendations for further studies}
+
+Future research should prioritise validating the comparative framework across
+multiple universities in Sub-Saharan Africa and in other geographic contexts to
+assess the generalisability of the LSTM-ARIMA superiority finding and the
+Strategy~1 effectiveness result. The study was conducted at a single institutional
+site, and replication across institutions with different building types, occupancy
+patterns, and grid characteristics would strengthen the evidence base considerably.
+Transfer learning approaches could be explored to adapt the trained LSTM residual
+model to new institutional sites with limited historical data, reducing the
+cold-start problem for universities only beginning to deploy smart metering
+infrastructure.
+
+The computational constraints that prevented full expanding window cross-validation
+for LSTM-ARIMA and SVM-ARIMA should be addressed in future work through the use
+of parallel computing infrastructure or more efficient neural architecture search
+methods. A fully cross-validated comparison of all three model types would provide
+tighter uncertainty estimates for the performance benchmarks established in this
+study. Additionally, the anomaly mitigation evaluation could be extended to a wider
+range of structural break types beyond pandemic-induced disruptions, including
+economic shocks, major campus infrastructure changes, and the commissioning of new
+renewable energy systems, to establish whether Strategy~1 (Exclusion) remains
+the most effective approach across different break types and durations.
+
+The most immediate modelling extension would be the incorporation of exogenous
+weather variables and solar generation data as regressors. Once the campus solar
+generation record is complete and consistently archived, a multivariate ARIMAX or
+LSTM model incorporating solar generation and net load as targets would provide a
+more complete picture of campus energy dynamics. The dashboard could also be
+extended with uncertainty quantification capabilities, such as prediction intervals
+derived from bootstrap residual sampling or Bayesian LSTM approaches, to provide
+energy managers with probabilistic rather than point forecasts.
+
+\subsection{Policy and institutional recommendations}
+
+At the institutional level, Strathmore University's energy management team is 
+encouraged to adopt the LSTM-ARIMA model under the exclusion strategy as the 
+primary forecasting approach for post-pandemic campus energy planning. The deployed 
+dashboard offers a ready entry point for this transition, and connecting the forecast 
+API to the university's existing energy management workflows would allow the tool 
+to be embedded into day-to-day operations. As new consumption records accumulate 
+over time, periodic retraining of the model is advisable, especially following any 
+significant changes to campus operations such as building expansions or shifts in 
+occupancy driven by hybrid working and learning arrangements.
+
+More broadly, the finding that Strategy~1 (Exclusion) consistently outperformed more 
+computationally demanding imputation approaches across all three model types offers 
+a practical takeaway for energy managers who may not have the resources to run 
+LSTM-based imputation pipelines. Institutions with similar occupancy-driven 
+consumption profiles, including hospitals, government facilities, and large commercial 
+buildings, are encouraged to test this framework against their own disrupted datasets, 
+adjusting the contamination window boundaries to fit the nature of their particular 
+structural break.
+
+On the data infrastructure side, universities across Sub-Saharan Africa would benefit 
+from investing in high-resolution smart metering systems that record timestamps in 
+unambiguous 24-hour formats and capture solar generation data consistently alongside 
+consumption readings. Adopting standardised data collection protocols aligned with 
+international smart meter formats would reduce the preprocessing burden in future 
+studies considerably and improve the overall reliability of models trained on such data.
+
+%─────────────────────────────────────────────────────────────────────────────
+\section{Limitations}
+%─────────────────────────────────────────────────────────────────────────────
+
+This study was subject to several limitations that are relevant to the
+interpretation of the findings. Weather variables and solar generation data were
+excluded from the modelling due to data completeness constraints; the inclusion of
+exogenous weather regressors may improve forecast accuracy, particularly during
+periods of unusual temperature or cloud cover. The study was conducted at a single
+institutional site, and the generalisability of the specific model and strategy
+rankings to other universities or institutional settings has not been empirically
+established. Expanding window cross-validation was applied to ARIMAX only; the
+absence of full cross-validation for LSTM-ARIMA and SVM-ARIMA due to computational
+constraints meant that the cross-validated uncertainty of hybrid model performance
+was not quantified. The SVR subsampling to 5,000 observations may have limited
+SVM-ARIMA's ability to learn the full range of campus consumption patterns,
+potentially understating the model's true performance under ideal computational
+conditions. Finally, the dashboard's evaluation interface currently uses a naive
+mean baseline rather than the LSTM-ARIMA model for the evaluation API, limiting
+the operational utility of the evaluation functionality for assessing the deployed
+model's accuracy on new data.

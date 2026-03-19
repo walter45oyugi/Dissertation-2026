@@ -1,0 +1,76 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}System Design and Architecture}{36}{chapter.4}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{Chap4}{{4}{36}{System Design and Architecture}{chapter.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}Introduction}{36}{section.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}System overview}{36}{section.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces System architecture of the Smart Meter Energy Dashboard showing the three-tier flow from user input through the Django backend to the machine learning model layer and back to the browser interface}}{37}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:system_architecture}{{4.1}{37}{System architecture of the Smart Meter Energy Dashboard showing the three-tier flow from user input through the Django backend to the machine learning model layer and back to the browser interface}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.3}Frontend development}{38}{section.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.1}User interface structure}{38}{subsection.4.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Overview page of the Smart Meter Energy Dashboard showing KPI summary cards and the historical average active power trend chart at daily resolution}}{39}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:overview_page}{{4.2}{39}{Overview page of the Smart Meter Energy Dashboard showing KPI summary cards and the historical average active power trend chart at daily resolution}{figure.caption.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces Forecast page of the Smart Meter Energy Dashboard showing the best model summary card, the horizon input control, and the forecasted active power chart with historical context}}{40}{figure.caption.12}\protected@file@percent }
+\newlabel{fig:forecast_page}{{4.3}{40}{Forecast page of the Smart Meter Energy Dashboard showing the best model summary card, the horizon input control, and the forecasted active power chart with historical context}{figure.caption.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces Evaluation page of the Smart Meter Energy Dashboard showing the CSV file upload control and the ``Upload and Evaluate'' submission button}}{41}{figure.caption.13}\protected@file@percent }
+\newlabel{fig:evaluate_page}{{4.4}{41}{Evaluation page of the Smart Meter Energy Dashboard showing the CSV file upload control and the ``Upload and Evaluate'' submission button}{figure.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3.2}Input handling and feedback}{41}{subsection.4.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.4}Backend development}{42}{section.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4.1}Data processing pipeline}{42}{subsection.4.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces \texttt  {correct\_meter\_timestamps()} function in \texttt  {pipeline.py}, which constructs a continuous hourly time index from the raw \texttt  {Time} column and flags missing rows as outages}}{43}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:timestamp_correction}{{4.5}{43}{\texttt {correct\_meter\_timestamps()} function in \texttt {pipeline.py}, which constructs a continuous hourly time index from the raw \texttt {Time} column and flags missing rows as outages}{figure.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.6}{\ignorespaces \texttt  {impute\_and\_clean()} function in \texttt  {pipeline.py}, implementing forward/backward fill, hour-of-day median imputation, and physical constraint enforcement for power, current, voltage, and power factor variables}}{44}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:imputation_constraints}{{4.6}{44}{\texttt {impute\_and\_clean()} function in \texttt {pipeline.py}, implementing forward/backward fill, hour-of-day median imputation, and physical constraint enforcement for power, current, voltage, and power factor variables}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4.2}Model-serving layer}{45}{subsection.4.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.7}{\ignorespaces \texttt  {api\_forecast} view in \texttt  {views.py} showing request validation, model availability checks, historical data loading, and the autoregressive LSTM forecasting loop}}{46}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:api_forecast_backend}{{4.7}{46}{\texttt {api\_forecast} view in \texttt {views.py} showing request validation, model availability checks, historical data loading, and the autoregressive LSTM forecasting loop}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4.3}Evaluation backend}{46}{subsection.4.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.8}{\ignorespaces \texttt  {api\_evaluate} view in \texttt  {views.py} showing CSV upload handling, pipeline cleaning, and RMSE and MAE computation against a naive mean baseline}}{47}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:evaluation_backend}{{4.8}{47}{\texttt {api\_evaluate} view in \texttt {views.py} showing CSV upload handling, pipeline cleaning, and RMSE and MAE computation against a naive mean baseline}{figure.caption.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4.4}URL routing and API endpoints}{48}{subsection.4.4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces URL routing configuration of the Smart Meter Energy Dashboard}}{48}{table.caption.18}\protected@file@percent }
+\newlabel{tab:url_routing}{{4.1}{48}{URL routing configuration of the Smart Meter Energy Dashboard}{table.caption.18}{}}
+\@setckpt{Chapter4/chapter4}{
+\setcounter{page}{49}
+\setcounter{equation}{0}
+\setcounter{enumi}{4}
+\setcounter{enumii}{0}
+\setcounter{enumiii}{0}
+\setcounter{enumiv}{0}
+\setcounter{footnote}{0}
+\setcounter{mpfootnote}{0}
+\setcounter{part}{0}
+\setcounter{chapter}{4}
+\setcounter{section}{4}
+\setcounter{subsection}{4}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{figure}{8}
+\setcounter{table}{1}
+\setcounter{@pps}{0}
+\setcounter{@ppsavesec}{0}
+\setcounter{@ppsaveapp}{0}
+\setcounter{NAT@ctr}{0}
+\setcounter{parentequation}{0}
+\setcounter{section@level}{2}
+\setcounter{Item}{4}
+\setcounter{Hfootnote}{0}
+\setcounter{bookmark@seq@number}{58}
+\setcounter{caption@flags}{2}
+\setcounter{continuedfloat}{0}
+\setcounter{float@type}{4}
+\setcounter{subfigure}{0}
+\setcounter{subtable}{0}
+\setcounter{LT@tables}{1}
+\setcounter{LT@chunks}{5}
+\setcounter{theorem}{0}
+\setcounter{remark}{0}
+\setcounter{lemma}{0}
+\setcounter{proposition}{0}
+\setcounter{AM@survey}{0}
+\setcounter{lofdepth}{1}
+\setcounter{lotdepth}{1}
+}

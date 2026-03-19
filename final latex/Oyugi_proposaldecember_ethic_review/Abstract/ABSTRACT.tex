@@ -1,0 +1,37 @@
+%!TEX root = ../thesis.tex
+%*******************************************************************************
+%********************************** Abstract ***********************************
+%*******************************************************************************
+
+\begin{abstract}
+
+The COVID-19 pandemic introduced unprecedented structural breaks in university
+electricity consumption patterns, rendering pre-trained forecasting models
+unreliable and leaving energy managers without systematic guidance for
+post-pandemic operational planning. This study compared the forecasting performance
+of a traditional statistical model (ARIMAX) against two hybrid machine learning
+models (LSTM-ARIMA and SVM-ARIMA) using approximately 47,000 hourly active
+power observations from Strathmore University's campus smart meter system
+(April~2016 -- October~2021). Three anomaly mitigation strategies were evaluated:
+pandemic period exclusion, synthetic data replacement, and LSTM-based imputation.
+The Chow test confirmed a statistically significant structural break at 1~March~2020
+($F = 286.75$, $p < 0.001$). Under normal conditions, LSTM-ARIMA achieved the
+best performance (RMSE = 14.49~kW, MAE = 11.15~kW), outperforming ARIMAX by
+23.6\% with statistical significance confirmed by the Diebold-Mariano test
+($p < 0.001$). The model ranking LSTM-ARIMA $>$ ARIMAX $>$ SVM-ARIMA was
+robust across both normal and disrupted conditions. Strategy~1 (Exclusion) was the
+only mitigation approach delivering statistically significant improvements for all
+three model types, with the best overall combination being LSTM-ARIMA under
+Strategy~1 (RMSE = 13.77~kW, MAE = 10.53~kW). An interactive energy-monitoring
+dashboard was developed and deployed using the Django web framework,
+operationalising the best-performing model for Strathmore University energy
+managers. The findings establish Strategy~1 (Exclusion) as the most reliable
+anomaly mitigation approach across model types and provide the first systematic
+evidence-based forecasting framework under COVID-19 structural break conditions
+for a Sub-Saharan African university campus.
+
+\textbf{Keywords:} ARIMAX, hybrid LSTM-ARIMA model, SVM-ARIMA model,
+structural breaks, anomaly mitigation, electricity consumption
+forecasting, 
+
+\end{abstract}

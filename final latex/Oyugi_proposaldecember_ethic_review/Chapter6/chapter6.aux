@@ -1,0 +1,84 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Results and Interpretations}{57}{chapter.6}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\newlabel{Chap6}{{6}{57}{Results and Interpretations}{chapter.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Introduction}{57}{section.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Exploratory data analysis}{57}{section.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.1}Full series and structural break}{57}{subsection.6.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces Hourly active power consumption at Strathmore University (April~2016 -- October~2021) with the COVID-19 structural break annotated at 1~March~2020. The sustained post-closure decline in consumption is clearly visible}}{58}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:eda_full_series}{{6.1}{58}{Hourly active power consumption at Strathmore University (April~2016 -- October~2021) with the COVID-19 structural break annotated at 1~March~2020. The sustained post-closure decline in consumption is clearly visible}{figure.caption.25}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.2}Seasonality profiles}{58}{subsection.6.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces Average active power consumption profiles by hour of day (left) and by day of week (right), illustrating the strong diurnal and weekly seasonality of Strathmore University's campus electricity demand}}{59}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:eda_seasonality}{{6.2}{59}{Average active power consumption profiles by hour of day (left) and by day of week (right), illustrating the strong diurnal and weekly seasonality of Strathmore University's campus electricity demand}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Modelling}{59}{section.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.1}Structural break detection}{59}{subsection.6.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Structural break detection results for the active power series (suspected break date: 1~March~2020)}}{60}{table.caption.27}\protected@file@percent }
+\newlabel{tab:structural_break}{{6.1}{60}{Structural break detection results for the active power series (suspected break date: 1~March~2020)}{table.caption.27}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.2}ARIMA order selection}{60}{subsection.6.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.3}Phase 1: Baseline model comparison}{60}{subsection.6.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Phase~1 baseline forecasting performance: RMSE and MAE (kW) by model and condition}}{61}{table.caption.28}\protected@file@percent }
+\newlabel{tab:phase1_baseline}{{6.2}{61}{Phase~1 baseline forecasting performance: RMSE and MAE (kW) by model and condition}{table.caption.28}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Phase~1 baseline forecasting: actual versus ARIMAX, LSTM-ARIMA, and SVM-ARIMA for Test~A (normal pre-COVID holdout, upper panel) and Test~B (COVID-19 disruption period, lower panel). The red dashed line marks the campus closure date of 13~March~2020}}{62}{figure.caption.29}\protected@file@percent }
+\newlabel{fig:phase1_baseline}{{6.3}{62}{Phase~1 baseline forecasting: actual versus ARIMAX, LSTM-ARIMA, and SVM-ARIMA for Test~A (normal pre-COVID holdout, upper panel) and Test~B (COVID-19 disruption period, lower panel). The red dashed line marks the campus closure date of 13~March~2020}{figure.caption.29}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.3}{\ignorespaces Phase~1 Diebold--Mariano tests (Harvey--Leybourne--Newbold correction): pairwise model comparison under normal and disrupted conditions}}{63}{table.caption.30}\protected@file@percent }
+\newlabel{tab:dm_phase1}{{6.3}{63}{Phase~1 Diebold--Mariano tests (Harvey--Leybourne--Newbold correction): pairwise model comparison under normal and disrupted conditions}{table.caption.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.4}Phase 2: Anomaly mitigation strategies}{63}{subsection.6.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.4}{\ignorespaces Anomaly mitigation strategies applied to the COVID-19 period (March~2020 -- January~2021): Strategy~1 Exclusion (top, blue), Strategy~2 Synthetic Replacement using 2019 values (middle, orange), and Strategy~3 LSTM Imputation (bottom, green). The red dashed line marks COVID-19 onset and the shaded region indicates the contamination window}}{64}{figure.caption.31}\protected@file@percent }
+\newlabel{fig:phase2_mitigation}{{6.4}{64}{Anomaly mitigation strategies applied to the COVID-19 period (March~2020 -- January~2021): Strategy~1 Exclusion (top, blue), Strategy~2 Synthetic Replacement using 2019 values (middle, orange), and Strategy~3 LSTM Imputation (bottom, green). The red dashed line marks COVID-19 onset and the shaded region indicates the contamination window}{figure.caption.31}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.4}{\ignorespaces Phase~2 mitigation strategy performance: RMSE, MAE (kW) and training time (seconds) on the recovery evaluation period (July--October~2021)}}{65}{table.caption.32}\protected@file@percent }
+\newlabel{tab:phase2_mitigation}{{6.4}{65}{Phase~2 mitigation strategy performance: RMSE, MAE (kW) and training time (seconds) on the recovery evaluation period (July--October~2021)}{table.caption.32}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.5}{\ignorespaces Phase~2 mitigation strategy performance comparison: RMSE (left) and MAE (right) by strategy and model on the recovery evaluation period. The red dotted line indicates the no-mitigation ARIMAX baseline}}{66}{figure.caption.33}\protected@file@percent }
+\newlabel{fig:phase2_bars}{{6.5}{66}{Phase~2 mitigation strategy performance comparison: RMSE (left) and MAE (right) by strategy and model on the recovery evaluation period. The red dotted line indicates the no-mitigation ARIMAX baseline}{figure.caption.33}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.6}{\ignorespaces Forecast versus actual active power for the first two weeks of the recovery evaluation period (July~2021) across all four Phase~2 conditions: No Mitigation, Strategy~1 (Exclusion), Strategy~2 (Synthetic Replacement), and Strategy~3 (LSTM Imputation)}}{67}{figure.caption.34}\protected@file@percent }
+\newlabel{fig:phase2_forecast}{{6.6}{67}{Forecast versus actual active power for the first two weeks of the recovery evaluation period (July~2021) across all four Phase~2 conditions: No Mitigation, Strategy~1 (Exclusion), Strategy~2 (Synthetic Replacement), and Strategy~3 (LSTM Imputation)}{figure.caption.34}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.5}{\ignorespaces Phase~2: MAE change (\%) versus No Mitigation baseline by model and strategy (positive values indicate improvement)}}{68}{table.caption.35}\protected@file@percent }
+\newlabel{tab:phase2_mae_improvement}{{6.5}{68}{Phase~2: MAE change (\%) versus No Mitigation baseline by model and strategy (positive values indicate improvement)}{table.caption.35}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.6}{\ignorespaces Phase~2 Diebold--Mariano tests, Set~A: model comparison within each strategy on the recovery evaluation period}}{68}{table.caption.36}\protected@file@percent }
+\newlabel{tab:dm_phase2_setA}{{6.6}{68}{Phase~2 Diebold--Mariano tests, Set~A: model comparison within each strategy on the recovery evaluation period}{table.caption.36}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.7}{\ignorespaces Phase~2 Diebold--Mariano tests, Set~B: strategy comparison within each model (selected pairs)}}{69}{table.caption.37}\protected@file@percent }
+\newlabel{tab:dm_phase2_setB}{{6.7}{69}{Phase~2 Diebold--Mariano tests, Set~B: strategy comparison within each model (selected pairs)}{table.caption.37}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}System design and deployment}{69}{section.6.4}\protected@file@percent }
+\@setckpt{Chapter6/chapter6}{
+\setcounter{page}{70}
+\setcounter{equation}{0}
+\setcounter{enumi}{4}
+\setcounter{enumii}{0}
+\setcounter{enumiii}{0}
+\setcounter{enumiv}{0}
+\setcounter{footnote}{0}
+\setcounter{mpfootnote}{0}
+\setcounter{part}{0}
+\setcounter{chapter}{6}
+\setcounter{section}{4}
+\setcounter{subsection}{0}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{figure}{6}
+\setcounter{table}{7}
+\setcounter{@pps}{0}
+\setcounter{@ppsavesec}{0}
+\setcounter{@ppsaveapp}{0}
+\setcounter{NAT@ctr}{0}
+\setcounter{parentequation}{0}
+\setcounter{section@level}{1}
+\setcounter{Item}{4}
+\setcounter{Hfootnote}{0}
+\setcounter{bookmark@seq@number}{78}
+\setcounter{caption@flags}{2}
+\setcounter{continuedfloat}{0}
+\setcounter{float@type}{4}
+\setcounter{subfigure}{0}
+\setcounter{subtable}{0}
+\setcounter{LT@tables}{1}
+\setcounter{LT@chunks}{5}
+\setcounter{theorem}{0}
+\setcounter{remark}{0}
+\setcounter{lemma}{0}
+\setcounter{proposition}{0}
+\setcounter{AM@survey}{0}
+\setcounter{lofdepth}{1}
+\setcounter{lotdepth}{1}
+}

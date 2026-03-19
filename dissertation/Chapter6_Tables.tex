@@ -1,0 +1,213 @@
+% =============================================================================
+% CHAPTER 6 (and Chapter 3) — RELEVANT TABLES
+% Generated from notebook Thesis_walter_march_2.ipynb. Replace placeholder
+% labels (\label{...}) with your thesis numbering (e.g. tab:phase1_baseline).
+% Ensure \usepackage{booktabs} and \usepackage{float} are in your preamble.
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% Table: Structural break detection (use in Ch3 or Ch6)
+% Source: STAGE 12 — Structural break detection
+% -----------------------------------------------------------------------------
+\begin{table}[H]
+\centering
+\caption{Structural break detection results for active power series (break date: 1 March 2020)}
+\label{tab:structural_break}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Test} & \textbf{Statistic} & \textbf{Value} & \textbf{p-value} & \textbf{Conclusion} \\
+\midrule
+ADF (stationarity)     & Test statistic & $-18.18$ & $<0.001$ & Stationary \\
+CUSUM (OLS residuals)  & Test statistic & $5.77$   & $<0.001$ & Structural break detected \\
+Chow (break at 2020-03-01) & F-statistic & $286.75$ & $<0.001$ & Structural break confirmed at COVID onset \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% -----------------------------------------------------------------------------
+% Table: Phase 1 baseline performance (Test A = Normal, Test B = Disrupted)
+% Source: STAGE 22 — Phase 1 evaluation (results\_df)
+% -----------------------------------------------------------------------------
+\begin{table}[H]
+\centering
+\caption{Phase 1 baseline forecasting performance: RMSE and MAE (kW) by model and condition}
+\label{tab:phase1_baseline}
+\begin{tabular}{llrr}
+\toprule
+\textbf{Condition} & \textbf{Model} & \textbf{RMSE (kW)} & \textbf{MAE (kW)} \\
+\midrule
+\multicolumn{4}{l}{\textit{Test A: Normal (Pre-COVID), Jan--Feb 2020}} \\
+& ARIMAX     & 18.97 & 14.66 \\
+& LSTM-ARIMA & 14.49 & 11.15 \\
+& SVM-ARIMA  & 22.33 & 17.53 \\
+\midrule
+\multicolumn{4}{l}{\textit{Test B: Disrupted (COVID), Mar 2020--Jun 2020}} \\
+& ARIMAX     & 17.52 & 14.45 \\
+& LSTM-ARIMA & 11.44 & 8.94 \\
+& SVM-ARIMA  & 18.07 & 14.46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% -----------------------------------------------------------------------------
+% Table: Phase 2 mitigation strategy performance (evaluation period: July--Oct 2021)
+% Source: STAGE 32 — Phase 2 results (final\_results)
+% -----------------------------------------------------------------------------
+\begin{table}[H]
+\centering
+\caption{Phase 2 mitigation strategy performance: RMSE and MAE (kW) on recovery evaluation period (July--October 2021)}
+\label{tab:phase2_mitigation}
+\begin{tabular}{llrrr}
+\toprule
+\textbf{Strategy} & \textbf{Model} & \textbf{RMSE (kW)} & \textbf{MAE (kW)} & \textbf{Train time (s)} \\
+\midrule
+No Mitigation        & ARIMAX     & 17.35 & 13.03 & 218.5 \\
+No Mitigation        & LSTM-ARIMA & 14.38 & 10.58 & 601.7 \\
+No Mitigation        & SVM-ARIMA  & 21.59 & 16.26 & 245.5 \\
+\midrule
+Strategy 1: Exclusion & ARIMAX     & 16.53 & 12.62 & 222.2 \\
+Strategy 1: Exclusion & LSTM-ARIMA & 13.77 & 10.53 & 566.9 \\
+Strategy 1: Exclusion & SVM-ARIMA  & 19.90 & 15.33 & 239.2 \\
+\midrule
+Strategy 2: Synthetic & ARIMAX     & 16.64 & 12.81 & 244.6 \\
+Strategy 2: Synthetic & LSTM-ARIMA & 14.33 & 10.61 & 708.2 \\
+Strategy 2: Synthetic & SVM-ARIMA  & 21.43 & 16.45 & 269.7 \\
+\midrule
+Strategy 3: LSTM Impute & ARIMAX     & 16.45 & 12.59 & 200.6 \\
+Strategy 3: LSTM Impute & LSTM-ARIMA & 14.25 & 10.83 & 381.3 \\
+Strategy 3: LSTM Impute & SVM-ARIMA  & 20.47 & 15.65 & 205.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% -----------------------------------------------------------------------------
+% Table: Best strategy-model combination (lowest RMSE in Phase 2)
+% -----------------------------------------------------------------------------
+\begin{table}[H]
+\centering
+\caption{Best strategy--model combination (lowest RMSE on recovery evaluation period)}
+\label{tab:phase2_best}
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Model    & LSTM-ARIMA \\
+Strategy & Strategy 1: Exclusion \\
+RMSE (kW) & 13.77 \\
+MAE (kW)  & 10.53 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% -----------------------------------------------------------------------------
+% Table: Phase 1 Diebold--Mariano tests (pairwise model comparison)
+% Source: STAGE 23 — DM tests Phase 1
+% -----------------------------------------------------------------------------
+\begin{table}[H]
+\centering
+\caption{Phase 1 Diebold--Mariano tests (Harvey--Leybourne--Newbold correction): pairwise model comparison}
+\label{tab:dm_phase1}
+\begin{tabular}{llrrl}
+\toprule
+\textbf{Condition} & \textbf{Comparison} & \textbf{DM stat} & \textbf{p-value} & \textbf{Conclusion} \\
+\midrule
+\multicolumn{5}{l}{\textit{Test A: Normal (Pre-COVID)}} \\
+& ARIMAX vs LSTM-ARIMA  & $15.57$ & $<0.001$ & LSTM-ARIMA significantly more accurate \\
+& ARIMAX vs SVM-ARIMA  & $-12.35$ & $<0.001$ & ARIMAX significantly more accurate \\
+& LSTM-ARIMA vs SVM-ARIMA & $-19.08$ & $<0.001$ & LSTM-ARIMA significantly more accurate \\
+\midrule
+\multicolumn{5}{l}{\textit{Test B: COVID disruption}} \\
+& ARIMAX vs LSTM-ARIMA  & $50.01$ & $<0.001$ & LSTM-ARIMA significantly more accurate \\
+& ARIMAX vs SVM-ARIMA  & $-3.40$ & $0.001$ & ARIMAX significantly more accurate \\
+& LSTM-ARIMA vs SVM-ARIMA & $-40.19$ & $<0.001$ & LSTM-ARIMA significantly more accurate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% -----------------------------------------------------------------------------
+% Table: Phase 2 DM Set A — Model comparison within each strategy
+% (Abbreviated: one row per strategy showing best model and key comparisons)
+% -----------------------------------------------------------------------------
+\begin{table}[H]
+\centering
+\caption{Phase 2 Diebold--Mariano tests, Set A: model comparison within each strategy (recovery period)}
+\label{tab:dm_phase2_setA}
+\begin{tabular}{llllrrl}
+\toprule
+\textbf{Strategy} & \textbf{Model 1} & \textbf{Model 2} & \textbf{DM stat} & \textbf{p-value} & \textbf{Conclusion} \\
+\midrule
+No Mitigation        & ARIMAX & LSTM-ARIMA & $17.12$ & $<0.001$ & LSTM-ARIMA more accurate \\
+No Mitigation        & ARIMAX & SVM-ARIMA  & $-20.10$ & $<0.001$ & ARIMAX more accurate \\
+No Mitigation        & LSTM-ARIMA & SVM-ARIMA & $-23.72$ & $<0.001$ & LSTM-ARIMA more accurate \\
+Strategy 1: Exclusion & ARIMAX & LSTM-ARIMA & $14.45$ & $<0.001$ & LSTM-ARIMA more accurate \\
+Strategy 1: Exclusion & ARIMAX & SVM-ARIMA  & $-15.12$ & $<0.001$ & ARIMAX more accurate \\
+Strategy 1: Exclusion & LSTM-ARIMA & SVM-ARIMA & $-20.37$ & $<0.001$ & LSTM-ARIMA more accurate \\
+Strategy 2: Synthetic & ARIMAX & LSTM-ARIMA & $13.03$ & $<0.001$ & LSTM-ARIMA more accurate \\
+Strategy 2: Synthetic & ARIMAX & SVM-ARIMA  & $-17.93$ & $<0.001$ & ARIMAX more accurate \\
+Strategy 2: Synthetic & LSTM-ARIMA & SVM-ARIMA & $-22.73$ & $<0.001$ & LSTM-ARIMA more accurate \\
+Strategy 3: LSTM Impute & ARIMAX & LSTM-ARIMA & $14.15$ & $<0.001$ & LSTM-ARIMA more accurate \\
+Strategy 3: LSTM Impute & ARIMAX & SVM-ARIMA  & $-13.64$ & $<0.001$ & ARIMAX more accurate \\
+Strategy 3: LSTM Impute & LSTM-ARIMA & SVM-ARIMA & $-18.86$ & $<0.001$ & LSTM-ARIMA more accurate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% -----------------------------------------------------------------------------
+% Table: Phase 2 DM Set B — Strategy comparison within each model (summary)
+% Key comparisons: No Mitigation vs each strategy; Exclusion vs Synthetic vs LSTM Impute
+% -----------------------------------------------------------------------------
+\begin{table}[H]
+\centering
+\caption{Phase 2 Diebold--Mariano tests, Set B: strategy comparison within each model (selected pairs)}
+\label{tab:dm_phase2_setB}
+\begin{tabular}{llllrrl}
+\toprule
+\textbf{Model} & \textbf{Strategy 1} & \textbf{Strategy 2} & \textbf{DM stat} & \textbf{p-value} & \textbf{Conclusion} \\
+\midrule
+ARIMAX & No Mitigation & Strategy 1: Exclusion & $10.89$ & $<0.001$ & Exclusion more accurate \\
+ARIMAX & No Mitigation & Strategy 2: Synthetic & $6.03$ & $<0.001$ & Synthetic more accurate \\
+ARIMAX & No Mitigation & Strategy 3: LSTM Impute & $9.60$ & $<0.001$ & LSTM Impute more accurate \\
+ARIMAX & Strategy 1: Exclusion & Strategy 2: Synthetic & $-1.91$ & $0.056$ & No significant difference \\
+\midrule
+LSTM-ARIMA & No Mitigation & Strategy 1: Exclusion & $7.25$ & $<0.001$ & Exclusion more accurate \\
+LSTM-ARIMA & No Mitigation & Strategy 2: Synthetic & $3.51$ & $0.001$ & Synthetic more accurate \\
+LSTM-ARIMA & Strategy 1: Exclusion & Strategy 2: Synthetic & $-4.77$ & $<0.001$ & Exclusion more accurate than Synthetic \\
+\midrule
+SVM-ARIMA & No Mitigation & Strategy 1: Exclusion & $6.29$ & $<0.001$ & Exclusion more accurate \\
+SVM-ARIMA & No Mitigation & Strategy 2: Synthetic & $0.98$ & $0.325$ & No significant difference \\
+SVM-ARIMA & Strategy 1: Exclusion & Strategy 2: Synthetic & $-6.23$ & $<0.001$ & Exclusion more accurate than Synthetic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% -----------------------------------------------------------------------------
+% Table: MAE improvement over No Mitigation baseline (Phase 2) — summary for Ch6
+% Source: notebook "MAE Improvement vs No Mitigation Baseline" output
+% -----------------------------------------------------------------------------
+\begin{table}[H]
+\centering
+\caption{Phase 2: MAE change (\%) versus No Mitigation baseline by model and strategy}
+\label{tab:phase2_mae_improvement}
+\begin{tabular}{llr}
+\toprule
+\textbf{Model} & \textbf{Strategy} & \textbf{MAE change (\%)} \\
+\midrule
+ARIMAX     & Strategy 1: Exclusion & $+3.2$\% improvement \\
+ARIMAX     & Strategy 2: Synthetic & $+1.7$\% improvement \\
+ARIMAX     & Strategy 3: LSTM Impute & $+3.4$\% improvement \\
+LSTM-ARIMA & Strategy 1: Exclusion & $+0.5$\% improvement \\
+LSTM-ARIMA & Strategy 2: Synthetic & $-0.2$\% (degradation) \\
+LSTM-ARIMA & Strategy 3: LSTM Impute & $-2.3$\% (degradation) \\
+SVM-ARIMA  & Strategy 1: Exclusion & $+5.7$\% improvement \\
+SVM-ARIMA  & Strategy 2: Synthetic & $-1.1$\% (degradation) \\
+SVM-ARIMA  & Strategy 3: LSTM Impute & $+3.8$\% improvement \\
+\bottomrule
+\end{tabular}
+\end{table}

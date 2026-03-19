@@ -1,0 +1,215 @@
+%!TEX root = ../thesis.tex
+%*******************************************************************************
+%****************************** Fifth Chapter **********************************
+%*******************************************************************************
+\chapter{System Implementation, Testing and Validation}\label{Chap5}
+
+\ifpdf
+    \graphicspath{{Chapter5/Figs/Raster/}{Chapter5/Figs/PDF/}{Chapter5/Figs/}}
+\else
+    \graphicspath{{Chapter5/Figs/Vector/}{Chapter5/Figs/}}
+\fi
+
+\section{Introduction}
+
+This chapter describes the practical implementation of the Smart Meter Energy
+Dashboard and the procedures used to test and validate its performance. It bridges
+the system design presented in Chapter~4 with a concrete Django application that
+energy managers at Strathmore University can use to explore historical electricity
+consumption, generate multi-hour active power forecasts, and evaluate model
+performance on newly uploaded data. The chapter covers the implemented user
+interface workflows illustrated with screenshots, the input validation rules enforced by
+the system, the structure of forecast outputs, and the testing procedures carried out to
+verify system correctness, robustness, and alignment with the problem statement
+identified in Chapter~1.
+
+\section{Implemented user interface}
+
+The dashboard was served by the Django development server and accessed through a
+web browser. A persistent left-hand navigation sidebar, carrying the Strathmore
+University and @iLabAfrica Centre branding, provided navigation links to the three
+pages of the application: Overview, Forecast, and Evaluate. The currently active page
+was highlighted in the sidebar to orient the user.
+
+\subsection{Overview page}
+
+The Overview page served as the landing page of the dashboard. Upon loading, the
+Django \texttt{overview\_page} view retrieved the pre-computed KPI context and
+time series and rendered them via the HTML template. Five KPI summary cards were
+displayed across the top of the page as shown in Figure~\ref{fig:impl_overview},
+reporting: total energy consumed over the study period (1,535,232.84~kWh), average
+active power (32.2~kW), average voltage (247.39~V), average current (61.69~A), and
+average power factor (0.904).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Chapter5/Figs/overview_page_thesis.png}
+    \caption{Implemented Overview page displaying five KPI summary cards and
+    the daily average active power trend chart for the full study period
+    (April 2016 -- October 2021), with the COVID-19 structural break visible
+    as a sustained consumption decline from March 2020}
+    \label{fig:impl_overview}
+\end{figure}
+
+Below the KPI cards, the ``Average Active Power Over Time'' chart rendered the full
+historical active power profile. A dropdown control in the top-right corner allowed
+the user to switch between daily, weekly, monthly, and yearly aggregation levels. The
+daily view shown in Figure~\ref{fig:impl_overview} clearly revealed the structural
+break in consumption associated with the COVID-19 pandemic, visible as a sustained
+decline in average power from March 2020 onward, consistent with the structural
+break formally confirmed in Chapter~3.
+
+\subsection{Forecast page}
+
+The Forecast page presented the deployed best-performing model configuration and a
+control for specifying the forecast horizon. A ``Best Model Summary'' card at the top
+of the page displayed the model type (LSTM-ARIMA residual hybrid), the anomaly
+mitigation strategy under which it was trained (Strategy~1: Exclusion), and the
+performance metrics achieved on the recovery evaluation period
+(RMSE~$\approx$~13.77~kW, MAE~$\approx$~10.53~kW), as shown in
+Figure~\ref{fig:impl_forecast}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Chapter5/Figs/forecast_1.png}
+    \caption{Implemented Forecast page showing the Best Model Summary card
+    (LSTM-ARIMA, Strategy~1: Exclusion, RMSE~$\approx$~13.77~kW), the
+    horizon input field set to 24 hours, and the Forecasted Active Power chart}
+    \label{fig:impl_forecast}
+\end{figure}
+
+Upon clicking ``Get Forecast'', the page issued a POST request to
+\texttt{/api/forecast/} and rendered the returned JSON as an interactive time-series
+chart. The chart displayed the 24-hour historical context window in grey and the
+forecast horizon in blue, enabling visual assessment of continuity between recent
+observed consumption and predicted values. Figure~\ref{fig:impl_forecast2} shows the
+lower portion of the same chart, confirming that the autoregressive loop produced a
+physically plausible and continuous power consumption profile.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Chapter5/Figs/forecast2.png}
+    \caption{Lower portion of the Forecast page chart showing the continuation
+    of the 24-hour LSTM-ARIMA forecast alongside the 24-hour historical
+    context window}
+    \label{fig:impl_forecast2}
+\end{figure}
+
+\subsection{Evaluation page}
+
+The Evaluation page provided a file upload interface for assessing forecast accuracy
+on user-supplied data. The page instructed analysts to upload a CSV file containing
+at minimum a \texttt{Time} column and an \texttt{Active power(+)(kW)} column. A
+``Choose File'' control and an ``Upload and Evaluate'' button constituted the primary
+interaction elements, as shown in Figure~\ref{fig:impl_evaluate}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Chapter5/Figs/evaluation_page.png}
+    \caption{Implemented Evaluation page showing the file upload control and
+    ``Upload and Evaluate'' button; the results area below displays RMSE, MAE,
+    and the actual versus baseline forecast chart after successful submission}
+    \label{fig:impl_evaluate}
+\end{figure}
+
+\section{Forecast output and interpretation}
+
+When a valid forecast request was submitted by clicking ``Get Forecast'', the system
+processed the inputs and displayed the results through an interactive time-series chart
+rendered on the Forecast page, as shown in Figure~\ref{fig:impl_forecast} and
+Figure~\ref{fig:impl_forecast2}. The backend \texttt{api\_forecast} view returned a
+structured JSON object that the frontend used to build this visualisation.
+Figure~\ref{fig:forecast_json} shows a sample of the raw JSON response for a
+24-hour forecast horizon.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Chapter5/Figs/forecast_json.png}
+    \caption{Sample JSON response from \texttt{/api/forecast/} for a 24-hour
+    horizon, showing the model identifier, ISO-formatted forecast timestamps,
+    and predicted active power values in kilowatts returned by the LSTM-ARIMA
+    (Strategy~1: Exclusion) model}
+    \label{fig:forecast_json}
+\end{figure}
+
+The complete response structure contained five fields, described in
+Table~\ref{tab:forecast_response}.
+
+\begin{table}[H]
+\centering
+\caption{Fields returned by the \texttt{/api/forecast/} endpoint}
+\label{tab:forecast_response}
+\begin{tabular}{p{4cm} p{9cm}}
+\toprule
+\textbf{Field} & \textbf{Description} \\
+\midrule
+\texttt{model} & Human-readable name of the deployed forecasting strategy,
+returned as \texttt{"LSTM-ARIMA (Strategy 1: Exclusion)"} \\
+\texttt{timestamps} & List of ISO-formatted datetime strings representing
+each forecasted hour, starting one hour after the last historical observation \\
+\texttt{forecast\_kw} & Predicted active power values in kilowatts for each
+forecast timestamp \\
+\texttt{history\_timestamps} & Timestamps of the 24 most recent historical
+observations used as the LSTM input window \\
+\texttt{history\_kw} & Actual active power measurements for the 24-hour
+historical context window \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the frontend, the \texttt{history\_timestamps} and \texttt{history\_kw} arrays
+were rendered as the left portion of the chart in grey, while the
+\texttt{timestamps} and \texttt{forecast\_kw} arrays were rendered as the right
+portion in blue, enabling the energy manager to visually assess the continuity between
+recent observed consumption and predicted values.
+
+\subsection{Interpretation of a forecast instance}
+
+To illustrate the practical interpretation of the forecast output, consider the sample
+response shown in Figure~\ref{fig:forecast_json}. The model forecasted active power
+consumption for 6~October~2021 beginning at 00:00. The first predicted value was
+approximately 15.55~kW, rising to approximately 24.08~kW at 05:00 before declining
+again through the early morning hours. This pattern was consistent with the
+characteristic diurnal profile of Strathmore University's campus operations, in which
+overnight baseline load gives way to a gradual morning ramp-up as facilities opened.
+
+The forecast was generated using the LSTM-ARIMA residual hybrid trained under the
+exclusion strategy, which achieved an RMSE of approximately 13.77~kW and an MAE
+of approximately 10.53~kW on the recovery evaluation period (July--October~2021).
+These metrics indicated that, on average, the model's predictions deviated from actual
+consumption by approximately 10.53~kW, a level of accuracy sufficient for operational
+energy planning purposes such as procurement scheduling and demand response
+activation.
+
+An important design consideration during the development of the forecasting service
+was whether to supplement the LSTM-ARIMA predictions with an uncertainty
+quantification layer, such as prediction intervals derived from bootstrapped residuals.
+This approach was considered but ultimately excluded from the current implementation
+because the LSTM residual model was trained on pre-pandemic data only (under the
+exclusion strategy), and the statistical properties of the residuals in the post-pandemic
+recovery period were not guaranteed to match those of the training distribution. Applying
+training-period residual variance to post-pandemic forecasts could have produced
+misleadingly narrow intervals, reducing rather than increasing the usefulness of the
+uncertainty information. This is acknowledged as an area for future development, as
+discussed in Chapter~6.
+
+\section{Input validation}
+
+The system enforced input validation at both client and server levels to ensure that
+only structurally sound data reached the forecasting and evaluation routines.
+
+For the forecast API, the view rejected non-POST methods (HTTP~405), malformed
+JSON payloads (HTTP~400), and missing or non-integer \texttt{horizon\_hours} fields
+(HTTP~400). It additionally verified that the historical active power series contained
+at least 24 non-missing observations to construct a valid LSTM input window; if this
+condition was not met, a descriptive HTTP~500 error was returned.
+
+For the evaluation API, the view confirmed the POST method, the presence of an
+uploaded file under the \texttt{file} field, the parsability of the CSV content, the
+existence of the \texttt{Time} column before cleaning, and the presence of the
+\texttt{Active power(+)(kW)} column in the cleaned output. Each stage returned a
+specific HTTP~400 error with a human-readable message, guiding the user toward
+corrective action without exposing internal stack traces.
+
+
+

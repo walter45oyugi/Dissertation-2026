@@ -1,0 +1,326 @@
+%!TEX root = ../thesis.tex
+%*******************************************************************************
+%****************************** Fourth Chapter *********************************
+%*******************************************************************************
+\chapter{System Design and Architecture}\label{Chap4}
+
+\ifpdf
+    \graphicspath{{Chapter4/Figs/Raster/}{Chapter4/Figs/PDF/}{Chapter4/Figs/}}
+\else
+    \graphicspath{{Chapter4/Figs/Vector/}{Chapter4/Figs/}}
+\fi
+
+\section{Introduction}
+
+This chapter describes the architecture and design of the Smart Meter Energy Dashboard,
+a web-based application built to support electricity consumption monitoring and
+forecasting at Strathmore University. The system combines:
+\begin{enumerate}
+    \item A Django Model--View--Template (MVT) layer for routing and page rendering
+    \item A data processing pipeline for cleaning and standardising raw smart meter CSV uploads
+    \item A model-serving layer built on the LSTM-ARIMA hybrid trained under Strategy~1 (Exclusion)
+    \item An interactive dashboard interface providing KPI summaries, trend visualisations, and forecast outputs
+\end{enumerate}
+\section{System overview}
+
+The overall architecture of the Smart Meter Energy Dashboard is shown in
+Figure~\ref{fig:system_architecture}. The system is organised as a three-tier
+application: a frontend presentation layer comprising Django HTML templates rendered
+in the browser; a Django backend application layer handling routing, view logic, data
+processing, and model serving; and a data and model layer consisting of the
+pre-processed historical dataset (\texttt{clean\_meter\_dashboard.csv}) and the
+serialised LSTM model artefacts (\texttt{lstm\_arima\_strategy1.h5} and
+\texttt{scaler\_lstm.pkl}) loaded into memory at application startup.
+
+% -----------------------------------------------------------------------
+% INSERT FIGURE HERE
+% Figure caption: System architecture of the Smart Meter Energy Dashboard
+% File: Chapter4/Figs/system_architecture.png
+% -----------------------------------------------------------------------
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Chapter4/Figs/system_architecture.png}
+    \caption{System architecture of the Smart Meter Energy Dashboard showing
+    the three-tier flow from user input through the Django backend to the
+    machine learning model layer and back to the browser interface}
+    \label{fig:system_architecture}
+\end{figure}
+
+At startup, the backend loaded the cleaned historical dataset from the data directory
+and computed global KPIs: total energy consumed (kWh), average active power (kW),
+average voltage (V), average current (A), and average power factor. It also derived
+downsampled daily, weekly, monthly, and yearly series of active power consumption
+for charting purposes. These pre-computed structures were stored in memory and
+reused on every request to the overview page, avoiding repeated disk reads and
+ensuring fast page load times.
+
+The system supported three main data flows, as illustrated in
+Figure~\ref{fig:system_architecture}. The first was static KPI computation, in which
+the pre-processed historical data was used to populate the overview dashboard with
+summary cards and trend charts. The second was model-based forecasting, in which the
+user specified a forecast horizon and the backend applied the pre-trained LSTM-ARIMA
+model to the most recent 24 hours of active power history to produce an autoregressive
+multi-step forecast. The third was CSV-based evaluation, in which the user uploaded a
+raw smart meter file, the backend cleaned it through the data processing pipeline, and
+the system returned baseline performance metrics. This architecture separated
+presentation, application logic, and data processing into distinct layers, improving
+maintainability and extensibility.
+
+\section{Frontend development}
+
+\subsection{User interface structure}
+
+The user interface was implemented using Django templates and was organised into
+three pages, accessible through a persistent left-hand navigation sidebar displaying the
+Strathmore University branding. Navigation between pages was achieved through
+standard Django URL mappings defined in \texttt{energy\_app/urls.py}.
+
+\textbf{Overview page (\texttt{overview\_page}).}
+The landing page of the dashboard displayed a row of five KPI summary cards
+reporting total energy consumed (1,535,232.84~kWh), average active power
+(32.2~kW), average voltage (247.39~V), average current (61.69~A), and average power
+factor (0.904), as shown in Figure~\ref{fig:overview_page}. Below the KPI cards, a
+time-series chart titled ``Average Active Power Over Time'' rendered the full
+historical active power profile at daily resolution, with a dropdown control allowing
+the user to switch between daily, weekly, monthly, and yearly aggregations. The chart
+clearly reflected the structural break introduced by the COVID-19 pandemic, with a
+visible decline in consumption from March 2020 onward.
+
+% -----------------------------------------------------------------------
+% INSERT FIGURE HERE
+% Figure caption: Overview page of the Smart Meter Energy Dashboard
+% File: Chapter4/Figs/overview_page.png
+% -----------------------------------------------------------------------
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Chapter4/Figs/overview_page.png}
+    \caption{Overview page of the Smart Meter Energy Dashboard showing KPI
+    summary cards and the historical average active power trend chart at
+    daily resolution}
+    \label{fig:overview_page}
+\end{figure}
+
+\\
+
+\textbf{Forecast page (\texttt{forecast\_page}).}
+The forecast page provided a simple interface for generating forward-looking active
+power forecasts using the best model identified in Chapter~3. A ``Best Model
+Summary'' card at the top of the page displayed the deployed model type
+(LSTM-ARIMA residual hybrid), the anomaly mitigation strategy used (Strategy~1:
+Exclusion), and the achieved performance metrics on the recovery evaluation period
+(RMSE~$\approx$~13.77~kW, MAE~$\approx$~10.53~kW). Below this summary card, a
+numeric input field labelled ``Horizon (hours)'' allowed the user to specify the desired
+forecast length, with a default value of 24 hours. Clicking the ``Get Forecast'' button
+triggered a POST request to the \texttt{/api/forecast/} endpoint. The returned JSON
+response was visualised as an interactive time-series chart titled ``Forecasted Active
+Power'', in which the historical 24-hour context window was displayed in grey and the
+forecast horizon was overlaid in blue, as shown in Figure~\ref{fig:forecast_page}.
+
+% -----------------------------------------------------------------------
+% INSERT FIGURE HERE
+% Figure caption: Forecast page showing best model summary and forecast chart
+% File: Chapter4/Figs/forecast_page.png
+% -----------------------------------------------------------------------
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Chapter4/Figs/forecast_page.png}
+    \caption{Forecast page of the Smart Meter Energy Dashboard showing the
+    best model summary card, the horizon input control, and the forecasted
+    active power chart with historical context}
+    \label{fig:forecast_page}
+\end{figure}
+
+
+\\
+
+\textbf{Evaluation page (\texttt{evaluate\_page}).}
+The evaluation page centred on a file upload control that accepted raw smart meter
+CSV files in KPLC-style format. The page instructed the user that the uploaded file
+was required to contain at minimum a \texttt{Time} column and an
+\texttt{Active power(+)(kW)} column. After selecting a file and clicking the
+``Upload and Evaluate'' button, the page posted the data to the
+\texttt{/api/evaluate/} endpoint. The backend cleaned the file through the data
+processing pipeline, computed RMSE and MAE against a baseline forecast, and
+returned the metrics and aligned time series for display, as shown in
+Figure~\ref{fig:evaluate_page}.
+
+% -----------------------------------------------------------------------
+% INSERT FIGURE HERE
+% Figure caption: Evaluation page showing file upload control
+% File: Chapter4/Figs/evaluate_page.png
+% -----------------------------------------------------------------------
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Chapter4/Figs/evaluate_page.png}
+    \caption{Evaluation page of the Smart Meter Energy Dashboard showing the
+    CSV file upload control and the ``Upload and Evaluate'' submission button}
+    \label{fig:evaluate_page}
+\end{figure}
+\\
+\subsection{Input handling and feedback}
+
+Client-side form controls were configured to minimise invalid submissions. The
+forecast page restricted the horizon input to positive integers, with a default of 24,
+preventing empty or negative values from reaching the backend. The evaluation page
+required a file to be selected before submission was permitted.
+
+The backend complemented these client-side constraints with explicit server-side
+validation. The forecast API rejected non-POST methods with HTTP~405 responses and
+returned HTTP~400 with descriptive JSON error messages for malformed payloads or
+missing fields. The evaluation API validated the presence of the uploaded file, the
+parsability of the CSV, the existence of the required \texttt{Time} column, and the
+presence of the \texttt{Active power(+)(kW)} column after cleaning, returning
+informative error messages at each stage to guide the user toward corrective action.
+
+\section{Backend development}
+
+\subsection{Data processing pipeline}
+
+Uploaded smart meter files were processed by a dedicated pipeline module
+(\texttt{pipeline.py}), which implemented a lightweight but robust two-stage
+cleaning workflow consistent with the preprocessing methodology described in
+Chapter~3.
+
+The first stage, \texttt{correct\_meter\_timestamps()}, parsed the \texttt{Time}
+column into datetime objects, discarded completely unparseable rows, sorted the data
+chronologically, and constructed a continuous hourly index between the minimum and
+maximum observed timestamps using \texttt{pd.date\_range}. The original data were
+left-joined onto this complete hourly grid, so that any gaps in the raw record became
+explicit \texttt{NaN} rows. Rows where all data columns were missing were flagged
+with an \texttt{is\_outage} indicator, making extended outage periods explicit for
+downstream analysis. The implementation is shown in
+Figure~\ref{fig:timestamp_correction}.
+
+% -----------------------------------------------------------------------
+% INSERT FIGURE HERE
+% Figure caption: Timestamp correction function in pipeline.py
+% File: Chapter4/Figs/Timestamp_correction.png
+% -----------------------------------------------------------------------
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Chapter4/Figs/Timestamp_correction.png}
+    \caption{\texttt{correct\_meter\_timestamps()} function in
+    \texttt{pipeline.py}, which constructs a continuous hourly time index
+    from the raw \texttt{Time} column and flags missing rows as outages}
+    \label{fig:timestamp_correction}
+\end{figure}
+
+The second stage, \texttt{impute\_and\_clean()}, focused on imputing missing values
+and enforcing physical constraints. For power, current, and voltage columns, the
+pipeline first applied forward and backward filling for short gaps of up to six
+consecutive hours. Remaining missing values were filled using hour-of-day medians,
+computed by grouping the series by the hour index and transforming each value with
+the group median. This approach preserved diurnal patterns while preventing
+unrealistic spikes. All power, current, and voltage variables were clipped to
+non-negative values, and the power factor was constrained to the interval $[0, 1]$,
+reflecting physically plausible ranges. The full cleaning sequence was chained by the
+\texttt{clean\_uploaded\_raw()} function, which returned a cleaned dataframe indexed
+by hourly time. The implementation is shown in Figure~\ref{fig:imputation_constraints}.
+
+% -----------------------------------------------------------------------
+% INSERT FIGURE HERE
+% Figure caption: Imputation and physical constraints function in pipeline.py
+% File: Chapter4/Figs/imputation_constraints.png
+% -----------------------------------------------------------------------
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Chapter4/Figs/imputation_constraints.png}
+    \caption{\texttt{impute\_and\_clean()} function in \texttt{pipeline.py},
+    implementing forward/backward fill, hour-of-day median imputation, and
+    physical constraint enforcement for power, current, voltage, and power
+    factor variables}
+    \label{fig:imputation_constraints}
+\end{figure}
+
+\subsection{Model-serving layer}
+
+The forecasting logic was encapsulated within the \texttt{api\_forecast} view in
+\texttt{views.py}. At module import time, the application loaded the pre-trained LSTM
+model (\texttt{lstm\_arima\_strategy1.h5}) and its associated
+\texttt{StandardScaler} (\texttt{scaler\_lstm.pkl}) into memory as module-level
+variables (\texttt{LSTM\_MODEL} and \texttt{SCALER\_LSTM}). This stateless
+pre-loading strategy eliminated repeated disk reads on each request and ensured that
+the forecasting service remained responsive under concurrent usage.
+
+The \texttt{api\_forecast} view operated as follows. Upon receiving a valid POST
+request containing a JSON payload with a \texttt{horizon\_hours} parameter, the view
+loaded the cleaned historical dataset, extracted the \texttt{Active power(+)(kW)}
+column, and verified that at least 24 non-missing observations were available to seed
+the LSTM input window. The last 24 scaled observations were then used as the initial
+autoregressive window. For each forecast step, the model predicted the next scaled
+residual value, which was appended to the window while the oldest point was dropped,
+forming a rolling one-step-ahead prediction loop. After completing the requested
+number of steps, the forecast sequence was inverse-transformed to the original
+kilowatt scale using the stored scaler. The implementation of this autoregressive loop
+is shown in Figure~\ref{fig:api_forecast_backend}.
+
+% -----------------------------------------------------------------------
+% INSERT FIGURE HERE
+% Figure caption: api_forecast view showing request validation and LSTM loop
+% File: Chapter4/Figs/api_forecasting_back_end.png
+% -----------------------------------------------------------------------
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Chapter4/Figs/api_forecasting_back_end.png}
+    \caption{\texttt{api\_forecast} view in \texttt{views.py} showing
+    request validation, model availability checks, historical data loading,
+    and the autoregressive LSTM forecasting loop}
+    \label{fig:api_forecast_backend}
+\end{figure}
+
+\subsection{Evaluation backend}
+
+The \texttt{api\_evaluate} view accepted multipart POST requests containing a raw
+CSV file upload. The view validated the request method, confirmed that a file had been
+provided, attempted to parse the uploaded content into a dataframe, and passed it
+through the \texttt{clean\_uploaded\_raw()} pipeline. After cleaning, the view
+verified that the \texttt{Active power(+)(kW)} column was present and computed
+RMSE and MAE against a naive mean baseline forecast — the mean of the cleaned
+active power series applied uniformly across all time steps. The view returned a JSON
+response containing the number of evaluated points, RMSE, MAE, and aligned arrays
+of timestamps, actual values, and baseline forecast values. The implementation is
+shown in Figure~\ref{fig:evaluation_backend}.
+
+% -----------------------------------------------------------------------
+% INSERT FIGURE HERE
+% Figure caption: api_evaluate view in views.py
+% File: Chapter4/Figs/evaluation_backend.png
+% -----------------------------------------------------------------------
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Chapter4/Figs/evaluation_backend.png}
+    \caption{\texttt{api\_evaluate} view in \texttt{views.py} showing CSV
+    upload handling, pipeline cleaning, and RMSE and MAE computation against
+    a naive mean baseline}
+    \label{fig:evaluation_backend}
+\end{figure}
+
+\subsection{URL routing and API endpoints}
+
+The application routing was defined in \texttt{energy\_app/urls.py} and registered
+in the root \texttt{dashboard\_project/urls.py}. The URL configuration exposed
+three page views and two API endpoints, as shown in
+Table~\ref{tab:url_routing}.
+
+\begin{table}[H]
+\centering
+\caption{URL routing configuration of the Smart Meter Energy Dashboard}
+\label{tab:url_routing}
+\begin{tabular}{p{5.5cm} p{3.5cm} p{5cm}}
+\toprule
+\textbf{URL Pattern} & \textbf{View} & \textbf{Description} \\
+\midrule
+\texttt{/} & \texttt{overview\_page} & Landing page with KPI cards and historical trend charts \\
+\texttt{/forecast/} & \texttt{forecast\_page} & Forecast input form and result visualisation \\
+\texttt{/evaluate/} & \texttt{evaluate\_page} & CSV upload form for model evaluation \\
+\texttt{/api/forecast/} & \texttt{api\_forecast} & JSON API for multi-step active power forecasting \\
+\texttt{/api/evaluate/} & \texttt{api\_evaluate} & File upload API for baseline performance evaluation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two API endpoints (\texttt{/api/forecast/} and \texttt{/api/evaluate/})
+decoupled the computational logic from the HTML templates, enabling the dashboard to
+evolve towards richer client-side visualisations or external integrations without
+requiring changes to the core model or data pipeline.
+
